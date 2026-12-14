@@ -4,7 +4,7 @@
 id: pinecrest
 name: Pinecrest Health Alliance
 phone: "+1-877-555-0147"
-ivr_voice: Samantha
+ivr_voice: Tessa
 reference: {letters: 0, digits: 12}
 rep:
   department: provider service center

@@ -1,0 +1,10 @@
+# CI gate for the deterministic text-sim suite (rules NLU, no models). Any regression fails pytest.
+min_scenarios: 60
+task_success: 0.90            # every scored field exact
+field_accuracy_macro: 0.95
+max_silent_error_rate: 0.02   # wrong AND not flagged for human review: the metric that matters most
+max_nav_error_rate: 0.12      # invalid IVR inputs + wrong branches + timeouts + re-entries / IVR inputs
+max_review_rate: 0.20         # automation rate floor of 80%
+max_avg_turns: 25
+min_per_noise_success: 0.85
+min_readback_gain: 0.10       # read-back confirmation must buy >= 10 pp task success

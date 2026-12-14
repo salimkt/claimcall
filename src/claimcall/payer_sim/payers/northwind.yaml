@@ -4,7 +4,7 @@
 id: northwind
 name: Northwind Mutual
 phone: "+1-888-555-0123"
-ivr_voice: Ralph
+ivr_voice: Karen
 reference: {letters: 1, digits: 9}
 rep:
   department: provider claims

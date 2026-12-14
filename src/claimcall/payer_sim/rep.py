@@ -18,7 +18,7 @@ import re
 from decimal import Decimal
 
 from ..models import ClaimState
-from ..numbers import (date_words, digit_words, digits_of, find_amounts, find_dates, longest_id,
+from ..numbers import (date_words, digit_words, digits_of, find_amounts, find_carcs, find_dates, find_rarcs, longest_id,
                        money_words, normalize, normalize_id, say_date, say_money)
 from .config import PayerConfig
 from .ivr import Out, SimLog
@@ -40,8 +40,8 @@ CARC_TEXT = {
 
 FEMALE = ["Dana", "Priya", "Keisha", "Maria", "Jennifer", "Aisha", "Laura", "Grace", "Nicole", "Tanya"]
 MALE = ["Marcus", "Luis", "Kevin", "Raj", "Tom", "Andre", "Brian", "Victor", "Sam", "Derek"]
-FEMALE_VOICES = ["Moira", "Tessa", "Karen", "Tara", "Samantha"]
-MALE_VOICES = ["Daniel", "Rishi", "Aman", "Fred"]
+FEMALE_VOICES = ["Moira", "Tara", "Karen", "Kathy"]
+MALE_VOICES = ["Daniel", "Rishi", "Aman"]
 
 REQUEST_TEXT = {
     "caller_name": ["Who am I speaking with?", "Can I get your name, please?", "May I have your first name?"],
@@ -285,6 +285,11 @@ class Rep:
             label = "check number" if c.payment_method == "check" else "trace number"
             return self.pick(["That's correct.", "Yes, that's right."]) if ok else \
                 f"No, the {label} is {self.style.ident(c.payment_number)}."
+        carcs = find_carcs(text)
+        if carcs and c.carc:
+            ok = carcs == c.carc and find_rarcs(text) == c.rarc
+            r = f" and remark code {self.style.rarc(c.rarc[0])}" if c.rarc else ", no remark code"
+            return "That's correct." if ok else f"No, it's reason code {self.style.carc(c.carc[0])}{r}."
         dates = find_dates(text)
         if dates and c.paid_date and not re.search(r"\$|dollar", low):
             ok = dates[0][1] == c.paid_date
@@ -300,7 +305,7 @@ class Rep:
         ans: list[str] = []
         paid = c.status == ClaimState.PAID
         denied = c.status == ClaimState.DENIED
-        if re.search(r"read (that|it) back|to confirm|is that (correct|right)", low):
+        if re.search(r"read (that|it) back|to confirm|is that (correct|right)|correct\?|right\?", low):
             ans.append(self._readback(text))
         else:
             if re.search(r"paid amount|amount paid|how much|payment amount|allowed", low):

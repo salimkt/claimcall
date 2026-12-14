@@ -1,0 +1,13 @@
+claim_id,payer_id,payer_name,payer_phone,provider_name,npi,tin,patient_first,patient_last,dob,member_id,claim_number,dos,billed_amount,callback_number
+AR-1001,acme,Acme Health Plan,+1-800-555-0110,Lakeside Family Medicine,9314027786,004817265,Parker,Caldwell,2007-08-17,ACM317421809,779290810033,2026-07-06,640.75,+1-312-555-0142
+AR-1002,acme,Acme Health Plan,+1-800-555-0110,Lakeside Family Medicine,9314027786,004817265,Quinn,Abernathy,1984-01-03,ACM710033076,761934514506,2026-06-13,180.5,+1-312-555-0142
+AR-1003,acme,Acme Health Plan,+1-800-555-0110,Lakeside Family Medicine,9314027786,004817265,Jordan,Okafor,2007-08-06,ACM932661663,149403269910,2026-09-30,260.75,+1-312-555-0142
+AR-1004,acme,Acme Health Plan,+1-800-555-0110,Lakeside Family Medicine,9314027786,004817265,Kendall,Kowalski,1985-07-03,ACM195597297,362243933283,2026-06-03,260,+1-312-555-0142
+AR-1005,northwind,Northwind Mutual,+1-888-555-0123,Lakeside Family Medicine,9314027786,004817265,Sawyer,Lindqvist,2001-01-04,NWM464697482,2237899143301,2026-06-02,640.5,+1-312-555-0142
+AR-1006,northwind,Northwind Mutual,+1-888-555-0123,Lakeside Family Medicine,9314027786,004817265,Jordan,Yamada,1993-12-10,NWM814521178,6025517160790,2026-06-01,890,+1-312-555-0142
+AR-1007,northwind,Northwind Mutual,+1-888-555-0123,Lakeside Family Medicine,9314027786,004817265,Jordan,Lindqvist,1958-02-21,NWM669777818,9049170317974,2026-10-14,310.75,+1-312-555-0142
+AR-1008,northwind,Northwind Mutual,+1-888-555-0123,Lakeside Family Medicine,9314027786,004817265,Casey,Nakamura,1969-06-22,NWM743633639,6322750142177,2026-09-16,260.5,+1-312-555-0142
+AR-1009,pinecrest,Pinecrest Health Alliance,+1-877-555-0147,Lakeside Family Medicine,9314027786,004817265,Hayden,Rivera,1965-07-15,PHA301718513,47420780234,2026-07-01,310,+1-312-555-0142
+AR-1010,pinecrest,Pinecrest Health Alliance,+1-877-555-0147,Lakeside Family Medicine,9314027786,004817265,Jamie,Brennan,1963-04-08,PHA505810758,74703160285,2026-09-03,310.5,+1-312-555-0142
+AR-1011,pinecrest,Pinecrest Health Alliance,+1-877-555-0147,Lakeside Family Medicine,9314027786,004817265,Elliot,Abernathy,2004-08-19,PHA984828884,56934288497,2026-10-15,260.75,+1-312-555-0142
+AR-1012,pinecrest,Pinecrest Health Alliance,+1-877-555-0147,Lakeside Family Medicine,9314027786,004817265,Jordan,Saunders,1951-09-02,PHA812187664,47725678513,2026-10-01,420,+1-312-555-0142

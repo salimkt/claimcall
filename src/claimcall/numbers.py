@@ -175,12 +175,18 @@ _ID_FILLER = {"is", "it's", "its", "it", "s", "number", "the", "will", "be", "wa
               "today", "todays", "call's"}
 
 
+def _digits_follow(toks: list[str], j: int) -> bool:
+    while j < len(toks) and toks[j] in (",", "-", "."):
+        j += 1
+    return j < len(toks) and bool(re.fullmatch(r"\d+", toks[j]))
+
+
 def read_id_after(text: str, start: int, min_digits: int = 4) -> str | None:
     """Read an identifier (digits plus spelled capital letters) starting at char offset `start`."""
     toks = _ID_TOKEN.findall(text[start:])
     got: list[str] = []
     i = 0
-    while i < len(toks) and not got and toks[i].lower().strip("'") in _ID_FILLER | {"'", "s"}:
+    while i < len(toks) and not got and (toks[i] == "'" or toks[i].lower().strip("'") in _ID_FILLER):
         i += 1
     while i < len(toks):
         t = toks[i]
@@ -188,8 +194,7 @@ def read_id_after(text: str, start: int, min_digits: int = 4) -> str | None:
             got.append(t)
         elif re.fullmatch(r"[A-Z]{1,3}\d+[A-Z0-9]*|\d+[A-Z]+[A-Z0-9]*", t):
             got.append(t)
-        elif re.fullmatch(r"[A-Z]", t) and (t not in ("I", "A") or
-                                             (i + 1 < len(toks) and re.fullmatch(r"\d+", toks[i + 1]))):
+        elif re.fullmatch(r"[A-Z]", t) and (t not in ("I", "A") or _digits_follow(toks, i + 1)):
             got.append(t)
         elif re.fullmatch(r"[A-Z]{2}", t) and i + 1 < len(toks) and re.fullmatch(r"\d+", toks[i + 1]):
             got.append(t)

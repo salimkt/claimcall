@@ -16,7 +16,10 @@ import re
 import time
 from typing import Protocol
 
-from .nlu import NLUContext, NLUResult, RulesNLU
+from .nlu import REQUEST_PATTERNS, NLUContext, NLUResult, RulesNLU
+
+EXTRA_EVIDENCE = {"purpose": r"|help|calling about|calling for|reason for", "caller_name": r"|\bname\b",
+                  "dob": r"|birth", "claim_number": r"|claim"}
 
 DEFAULT_MLX_MODEL = "mlx-community/Qwen3-4B-Instruct-2507-4bit"
 
@@ -115,7 +118,7 @@ Return ONLY a compact JSON object. Include a key only if the representative's la
   "denial_reason": short phrase in their words; "pending_reason": short phrase in their words
   "call_reference": the reference number for this call, digits/letters only, no spaces ("R as in Robert" is R)
   "rep_name": the representative's own first name
-  "requests": what the rep is asking US for, any of ["caller_name","npi","tin","patient_name","dob","member_id","claim_number","dos","billed_amount","callback_number","purpose"] ("purpose" = they ask how they can help / why we are calling)
+  "requests": what the representative's latest words ask US to provide, any of ["caller_name","npi","tin","patient_name","dob","member_id","claim_number","dos","billed_amount","callback_number","purpose"] ("purpose" = they ask how they can help or why we are calling). Never copy a request from what our agent said.
   "confirm": true if they confirm our read-back is correct, false if they say it is wrong
   "waiting": true if they only ask us to wait while they look something up
   "transfer": true if they are transferring the call
@@ -124,6 +127,7 @@ Rules: copy numbers exactly as heard; convert spoken numbers to digits ("four fo
 Examples:
 Agent: "What was the paid amount?" Rep: "we paid three hundred twelve dollars and forty cents" -> {"paid_amount":"312.40"}
 Agent: "Hi, this is Ava..." Rep: "Thanks. And what's the provider's NPI?" -> {"requests":["npi"]}
+Agent: "The NPI is 9 1 2 3 4 5 6 7 8 9." Rep: "Thank you. How can I help you today?" -> {"requests":["purpose"]}
 Agent: "Let me read that back. The check number is 5 5 1 2. Is that correct?" Rep: "No, it's 5 5 1 7." -> {"confirm":false,"check_eft_number":"5517"}
 Agent: "...date of service June 3, 2026." Rep: "Let me pull that up. One moment. That claim was denied on July 2, 2026 with reason code CO 50, remark code N115." -> {"status":"denied","carc_codes":["CO-50"],"rarc_codes":["N115"]}
 Agent: "Can I get a reference number for this call?" Rep: "Sure, it's B as in Boy 7 7 1 0 2." -> {"call_reference":"B77102"}"""
@@ -164,8 +168,14 @@ class LLMNLU:
             res.source = "rules-fallback"
             return res
         facts = {k: data[k] for k in SLOTS if k in data and data[k] not in (None, "")}
-        reqs = [r for r in data.get("requests", []) or [] if r in REQS]
+        # guardrail: a request is only accepted if the rep's words contain evidence for it
+        low = text.lower()
+        reqs = [r for r in data.get("requests", []) or []
+                if r in REQS and re.search(REQUEST_PATTERNS[r] + EXTRA_EVIDENCE.get(r, ""), low)]
         conf = data.get("confirm")
+        rules_conf = self.fallback.parse(text, ctx).confirm if ctx.awaiting_readback else None
+        if conf is True and rules_conf is False:
+            conf = False  # conservative: never confirm a read-back the rep may have rejected
         return NLUResult(
             facts=facts, requests=reqs,
             confirm=conf if isinstance(conf, bool) and ctx.awaiting_readback else None,

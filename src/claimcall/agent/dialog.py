@@ -27,7 +27,7 @@ STILL_THERE_RE = re.compile(r"are you (still )?there|hello\?", re.I)
 ANYTHING_ELSE_RE = re.compile(r"anything else", re.I)
 MAX_ASK = 3
 MAX_READBACK = 3
-READBACK_SLOTS = ("check_eft_number", "paid_amount", "paid_date", "call_reference")
+READBACK_SLOTS = ("check_eft_number", "paid_amount", "paid_date", "carc_codes", "call_reference")
 
 QUESTIONS = {
     "status": "What's the current status of the claim?",
@@ -129,6 +129,10 @@ class RepDialog:
             return f"Let me read back the reference number: {spaced_digits(v)}. Is that correct?"
         if slot == "paid_date":
             return f"And to confirm, the payment was issued on {say_date(v)}, is that correct?"
+        if slot == "carc_codes":
+            rarc = self.facts.get("rarc_codes")
+            tail = f" with remark code {' '.join(rarc)}" if rarc else (" with no remark code" if rarc == [] else "")
+            return f"Just to confirm, the reason code is {' '.join(v)}{tail}, is that correct?"
         method = self.facts.get("payment_method")
         label = {"check": "check number", "eft": "EFT trace number"}.get(method, "check or EFT number")
         return f"Let me read that back. The {label} is {spaced_digits(v)}. Is that correct?"
@@ -218,7 +222,7 @@ class RepDialog:
             elif not res.requests and not res.waiting:
                 self.rb_unanswered[slot] += 1
                 if self.rb_unanswered[slot] <= 1:
-                    return Reply(say=f"Sorry, I didn't catch that. Was the {LABEL[slot]} correct?")
+                    return Reply(say="Sorry, I didn't catch that. " + self.readback_text(slot))
                 self.unconfirmed.add(slot)
                 self.awaiting = None
 
@@ -265,7 +269,7 @@ class RepDialog:
             self.expecting = slot
             q = QUESTIONS[slot]
             if again:
-                q = f"Sorry, I didn't catch that. Could you repeat the {LABEL[slot]}?"
+                q = f"Sorry, I didn't catch that. {q}"
             elif res.reply and not res.facts:
                 q = f"{res.reply} {q}"
             return Reply(say=prefix + q)
