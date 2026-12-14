@@ -1,0 +1,112 @@
+# Acme Health Plan (fictional). Classic DTMF tree: NPI with read-back confirmation,
+# claim number + DOB lookup, automated status read-out, then optional rep.
+id: acme
+name: Acme Health Plan
+phone: "+1-800-555-0110"
+ivr_voice: Kathy
+reference: {letters: 0, digits: 10}
+rep:
+  department: provider services
+  verify: [caller_name, npi]          # the IVR already authenticated the claim
+  verify_without_ivr: [caller_name, npi, patient_name, dob, claim_number]
+  transfer_unit: our behavioral health claims unit
+hold:
+  interval_s: 45
+  messages:
+    - "Thank you for holding. All of our representatives are currently assisting other callers."
+    - "Your call is important to us. Please continue to hold for the next available representative."
+start: welcome
+nodes:
+  welcome:
+    type: message
+    prompt: "Thank you for calling Acme Health Plan. This call may be monitored or recorded for quality purposes."
+    next: main
+  main:
+    type: menu
+    prompt: "If you are a member, press 1. If you are a health care provider, press 2. For pharmacy services, press 3."
+    options:
+      - {key: "1", label: member, goto: member_redirect, wrong: true}
+      - {key: "2", label: provider, goto: provider_menu}
+      - {key: "3", label: pharmacy, goto: pharmacy_redirect, wrong: true}
+    on_fail: transfer_msg
+  member_redirect:
+    type: message
+    prompt: "Members, please call the customer service number on the back of your ID card."
+    next: main
+  pharmacy_redirect:
+    type: message
+    prompt: "For pharmacy services, please call the pharmacy help desk."
+    next: main
+  provider_menu:
+    type: menu
+    prompt: "For eligibility and benefits, press 1. For claim status, press 2. For prior authorization, press 3. To repeat these options, press 9."
+    repeat_key: "9"
+    options:
+      - {key: "1", label: eligibility, goto: wrong_dept, wrong: true}
+      - {key: "2", label: claim status, goto: npi}
+      - {key: "3", label: prior authorization, goto: wrong_dept, wrong: true}
+    on_fail: transfer_msg
+  wrong_dept:
+    type: message
+    prompt: "That option is not available for your provider type. Returning to the provider menu."
+    next: provider_menu
+  npi:
+    type: collect
+    field: npi
+    length: 10
+    terminator: "#"
+    prompt: "Please enter your 10 digit National Provider Identifier, followed by the pound sign."
+    confirm: "You entered {entered}. If this is correct, press 1. To re-enter, press 2."
+    next: claim_number
+    on_fail: transfer_msg
+  claim_number:
+    type: collect
+    field: claim_number
+    terminator: "#"
+    prompt: "Using your keypad, enter the claim number, followed by the pound sign."
+    next: dob
+    on_fail: transfer_msg
+  dob:
+    type: collect
+    field: dob
+    fmt: MMDDYYYY
+    prompt: "Enter the patient's date of birth as an 8 digit number: two digits for the month, two for the day, and four for the year."
+    next: lookup
+    on_fail: transfer_msg
+  lookup:
+    type: lookup
+    by: [claim_number, dob]
+    found: readout
+    not_found: not_found
+  readout:
+    type: readout
+    templates:
+      paid: "This claim was processed on {processed_date} and paid on {paid_date}. The paid amount is {paid_amount}."
+      denied: "This claim was processed on {processed_date} and denied."
+      pending: "This claim is pending additional information."
+      in_process: "This claim was received on {received_date} and is currently in process."
+    next: after_readout
+  after_readout:
+    type: menu
+    prompt: "To speak with a claims representative, press 0. To check another claim, press 1. To end this call, press star."
+    options:
+      - {key: "0", label: representative, goto: transfer_msg}
+      - {key: "1", label: another claim, goto: claim_number, wrong: true}
+      - {key: "*", label: end this call, goto: goodbye, wrong: true}
+    on_fail: transfer_msg
+  not_found:
+    type: menu
+    prompt: "We were unable to locate a claim matching the information you entered. To try again, press 1. To speak with a representative, press 0."
+    options:
+      - {key: "1", label: try again, goto: claim_number, wrong: true}
+      - {key: "0", label: representative, goto: transfer_msg}
+    on_fail: transfer_msg
+  transfer_msg:
+    type: message
+    prompt: "Please hold while we transfer your call to the next available representative."
+    next: hold
+  hold: {type: hold, next: rep}
+  rep: {type: rep}
+  goodbye:
+    type: hangup
+    prompt: "Thank you for calling Acme Health Plan. Goodbye."

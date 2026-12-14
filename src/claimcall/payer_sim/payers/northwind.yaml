@@ -1,0 +1,96 @@
+# Northwind Mutual (fictional). Speech-first IVR: the opening question only accepts
+# speech, then "say or press" menus, TIN + member ID + DOB (YYYYMMDD) + date of service,
+# no automated status: always a representative after a hold.
+id: northwind
+name: Northwind Mutual
+phone: "+1-888-555-0123"
+ivr_voice: Ralph
+reference: {letters: 1, digits: 9}
+rep:
+  department: provider claims
+  verify: [caller_name, tin, patient_name, dob, claim_number]
+  verify_without_ivr: [caller_name, tin, patient_name, dob, claim_number]
+  transfer_unit: the facility claims team
+hold:
+  interval_s: 60
+  messages:
+    - "Your call is important to us. A representative will be with you shortly."
+    - "Thank you for your patience. Please stay on the line."
+start: welcome
+nodes:
+  welcome:
+    type: message
+    prompt: "Welcome to Northwind Mutual."
+    next: reason
+  reason:
+    type: menu
+    speech_only: true
+    prompt: "In a few words, tell me what you're calling about. You can say things like 'I'm a member', or 'I'm calling from a provider's office'."
+    options:
+      - {label: member, say: [member, my plan, my benefits, my card], goto: member_redirect, wrong: true}
+      - {label: provider, say: [provider, doctor, office, hospital, billing, clinic], goto: provider_topic}
+    on_fail: transfer_msg
+  member_redirect:
+    type: message
+    prompt: "Members can manage benefits online or call the number on the back of their card."
+    next: reason
+  provider_topic:
+    type: menu
+    prompt: "Okay, provider services. What can I help you with? You can say eligibility, claims, or authorizations. Or press 1 for eligibility, 2 for claims, or 3 for authorizations."
+    options:
+      - {key: "1", label: eligibility, say: [eligibility, benefits], goto: wrong_topic, wrong: true}
+      - {key: "2", label: claims, say: [claim, claims, claim status], goto: tin}
+      - {key: "3", label: authorizations, say: [authorization, authorizations, referral], goto: wrong_topic, wrong: true}
+    on_fail: transfer_msg
+  wrong_topic:
+    type: message
+    prompt: "Sorry, that service is temporarily unavailable by phone."
+    next: provider_topic
+  tin:
+    type: collect
+    field: tin
+    length: 9
+    accept_speech: true
+    prompt: "Please say or enter your nine digit tax identification number."
+    next: member_id
+    on_fail: transfer_msg
+  member_id:
+    type: collect
+    field: member_id_digits
+    accept_speech: true
+    prompt: "Now enter the member ID. Enter the numbers only, skipping any letters."
+    next: dob
+    on_fail: transfer_msg
+  dob:
+    type: collect
+    field: dob
+    fmt: YYYYMMDD
+    prompt: "Enter the member's date of birth: the four digit year, then the two digit month, then the two digit day."
+    next: dos
+    on_fail: transfer_msg
+  dos:
+    type: collect
+    field: dos
+    fmt: MMDDYYYY
+    prompt: "Enter the first date of service, using two digits for the month, two for the day, and four for the year."
+    next: lookup
+    on_fail: transfer_msg
+  lookup:
+    type: lookup
+    by: [member_id_digits, dob, dos]
+    found: found_msg
+    not_found: nf_msg
+  found_msg:
+    type: message
+    prompt: "Thanks. I found that claim. Status details are available from a claims representative. Please hold while I connect you."
+    next: hold
+  nf_msg:
+    type: message
+    prompt: "I couldn't find a claim for that date of service. Let me get you to someone who can help. Please hold."
+    next: hold
+  transfer_msg:
+    type: message
+    prompt: "Let me get you to a representative. Please hold."
+    next: hold
+  hold: {type: hold, next: rep}
+  rep: {type: rep}

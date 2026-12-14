@@ -1,0 +1,112 @@
+# Pinecrest Health Alliance (fictional). Deeper tree with a language menu, non-sequential
+# option numbers ("menu options have recently changed"), TIN, claim number, 6-digit DOB,
+# a terse status read-out ("finalized"), and a rep who reads reference numbers with a letter.
+id: pinecrest
+name: Pinecrest Health Alliance
+phone: "+1-877-555-0147"
+ivr_voice: Samantha
+reference: {letters: 0, digits: 12}
+rep:
+  department: provider service center
+  verify: [caller_name, npi, patient_name, dob]
+  verify_without_ivr: [caller_name, npi, patient_name, dob, claim_number]
+  transfer_unit: our claims adjustment unit
+hold:
+  interval_s: 40
+  messages:
+    - "Thank you for calling Pinecrest. Your call will be answered in the order it was received."
+    - "Did you know many claim questions can be answered on our provider portal? Please continue to hold."
+start: welcome
+nodes:
+  welcome:
+    type: message
+    prompt: "Thank you for calling Pinecrest Health Alliance. Please listen carefully, as our menu options have recently changed."
+    next: language
+  language:
+    type: menu
+    prompt: "For English, press 1. Para español, oprima el número 2."
+    options:
+      - {key: "1", label: English, goto: role}
+      - {key: "2", label: español, goto: spanish, wrong: true}
+    on_fail: role
+  spanish:
+    type: message
+    prompt: "Un momento, por favor. Returning to the main menu."
+    next: language
+  role:
+    type: menu
+    prompt: "If you are a member, press 1. If you are calling from a doctor's office, hospital, or other provider, press 4. If you are an agent or broker, press 5."
+    options:
+      - {key: "1", label: member, goto: member_redirect, wrong: true}
+      - {key: "4", label: doctor's office or provider, goto: provider_main}
+      - {key: "5", label: broker, goto: member_redirect, wrong: true}
+    on_fail: transfer_msg
+  member_redirect:
+    type: message
+    prompt: "That option is handled by a different team."
+    next: role
+  provider_main:
+    type: menu
+    prompt: "For claims and payments, press 3. For appeals and grievances, press 5. For eligibility and benefits, press 2. For all other questions, press 0."
+    options:
+      - {key: "3", label: claims and payments, goto: tin}
+      - {key: "5", label: appeals, goto: wrong_dept, wrong: true}
+      - {key: "2", label: eligibility, goto: wrong_dept, wrong: true}
+      - {key: "0", label: other, goto: transfer_msg}
+    on_fail: transfer_msg
+  wrong_dept:
+    type: message
+    prompt: "That department is closed. Returning to the provider menu."
+    next: provider_main
+  tin:
+    type: collect
+    field: tin
+    length: 9
+    terminator: "#"
+    prompt: "Please enter your nine digit tax ID number, followed by the pound key."
+    next: claim_number
+    on_fail: transfer_msg
+  claim_number:
+    type: collect
+    field: claim_number
+    terminator: "#"
+    prompt: "If you have the claim number, enter it now, followed by pound. If you do not have it, press star."
+    next: dob
+    on_fail: transfer_msg
+  dob:
+    type: collect
+    field: dob
+    fmt: MMDDYY
+    prompt: "Enter the patient's six digit date of birth."
+    next: lookup
+    on_fail: transfer_msg
+  lookup:
+    type: lookup
+    by: [claim_number, dob]
+    found: readout
+    not_found: nf_msg
+  readout:
+    type: readout
+    templates:
+      paid: "Claim number ending in {claim_last4} has a status of finalized."
+      denied: "Claim number ending in {claim_last4} has a status of finalized."
+      pending: "Claim number ending in {claim_last4} has a status of pended."
+      in_process: "Claim number ending in {claim_last4} has a status of received."
+    next: after_readout
+  after_readout:
+    type: menu
+    prompt: "For payment details or to speak with a representative, press 0. To return to the main menu, press 9."
+    options:
+      - {key: "0", label: representative, goto: transfer_msg}
+      - {key: "9", label: main menu, goto: provider_main, wrong: true}
+    on_fail: transfer_msg
+  nf_msg:
+    type: message
+    prompt: "That claim number was not found. Please hold for the next available representative."
+    next: hold
+  transfer_msg:
+    type: message
+    prompt: "Please hold for the next available representative."
+    next: hold
+  hold: {type: hold, next: rep}
+  rep: {type: rep}
