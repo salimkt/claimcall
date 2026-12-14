@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claimcall report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f6f7fb;--card:#fff;--accent:#0f766e;--accent2:#4f46e5;--soft:#f1f5f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 24px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff}
+h1{font-size:22px;margin:0;letter-spacing:-.02em}.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.meta{text-align:right;color:var(--muted);font-size:12px}.meta b{color:var(--ink);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .l{font-size:12px;color:var(--muted)}.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:2px}.kpi .s{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h2{font-size:14px;margin:0 0 12px;font-weight:600}.card h2 span{color:var(--muted);font-weight:400}
+.stack{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:6px 0 12px;background:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.bars .row{display:grid;grid-template-columns:130px 1fr 52px;align-items:center;gap:10px;margin:7px 0;font-size:12.5px}
+.track{height:9px;border-radius:6px;background:var(--soft);overflow:hidden}.fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent),#14b8a6)}
+.pct{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th{text-align:left;color:var(--muted);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--soft);vertical-align:middle}tr:last-child td{border-bottom:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:11.5px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;color:#fff;white-space:nowrap}
+.flag{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:600;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+.okb{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:600;background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+.acc{font-variant-numeric:tabular-nums;font-weight:600}.acc.bad{color:#b91c1c}.muted{color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chat{display:flex;flex-direction:column;gap:7px;max-height:none}
+.msg{max-width:78%;padding:8px 12px;border-radius:12px;font-size:12.8px}
+.msg .who{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px;opacity:.75}
+.msg .t{float:right;font-size:10.5px;opacity:.55;margin-left:10px}
+.ivr{background:var(--soft);align-self:flex-start;border:1px solid var(--line);font-size:12px;color:#334155}
+.rep{background:#eef2ff;align-self:flex-start;border:1px solid #c7d2fe}
+.agent{background:#0f766e;color:#fff;align-self:flex-end}
+.hold{align-self:center;color:var(--muted);font-style:italic;font-size:12px}
+.dtmf{align-self:flex-end;display:flex;gap:4px;align-items:center;font-size:11px;color:var(--muted)}
+.key{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;border-radius:6px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 0 var(--line);font:600 11.5px "JetBrains Mono",monospace;color:var(--ink)}
+.heard{display:block;margin-top:4px;font-size:11.5px;color:#b45309}.heard b{font-weight:600}
+.facts dt{color:var(--muted);font-size:11.5px}.facts dd{margin:0 0 9px;font-weight:600}
+.small{font-size:12px;color:var(--muted)}
+.breakdown td,.breakdown th{text-align:right}.breakdown td:first-child,.breakdown th:first-child{text-align:left}
+.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.minis div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.minis b{display:block;font-size:20px;letter-spacing:-.02em}.minis span{font-size:11.5px;color:var(--muted);line-height:1.3;display:block}
+footer{margin-top:22px;color:var(--muted);font-size:11.5px;line-height:1.6}
+audio{width:100%;margin:6px 0 10px}
+</style></head><body><div class="wrap">
+<header>
+  <div class="brand"><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+  <div><h1>Eval: claim-status calls</h1><div class="sub">AI voice agent for payer claim-status calls &middot; <span class="tag">Synthetic payers &amp; patients only</span></div></div></div>
+  <div class="meta"><b>text-sim eval</b> mode &middot; NLU <b>rules</b><br>2026-11-20 22:55 &middot; 76 calls</div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="l">Task success</div><div class="v">98.7%</div><div class="s">all scored fields exact</div></div>
+  <div class="kpi"><div class="l">Field accuracy</div><div class="v">99.4%</div><div class="s">macro over 9 fields</div></div>
+  <div class="kpi"><div class="l">Silent errors</div><div class="v">0%</div><div class="s">wrong &amp; not flagged</div></div>
+  <div class="kpi"><div class="l">Sent to human review</div><div class="v">6.6%</div><div class="s">grounding flags 0%</div></div>
+  <div class="kpi"><div class="l">Avg handle time</div><div class="v">8:47</div><div class="s">3:26 excluding hold</div></div>
+  <div class="kpi"><div class="l">IVR nav error rate</div><div class="v">8.4%</div><div class="s">17.22 agent turns / call</div></div>
+</div>
+
+<div class="grid2">
+  <div class="card"><h2>Call outcomes <span>&middot; status written back to the worklist</span></h2>
+    <div class="stack"><div style="width:23.68421052631579%;background:#15803d" title="Paid 18"></div><div style="width:21.05263157894737%;background:#b91c1c" title="Denied 16"></div><div style="width:17.105263157894736%;background:#b45309" title="Pending 13"></div><div style="width:17.105263157894736%;background:#1d4ed8" title="In process 13"></div><div style="width:15.789473684210526%;background:#475569" title="Not on file 12"></div><div style="width:5.2631578947368425%;background:#9ca3af" title="Unknown 4"></div></div>
+    <div class="legend"><span><i class="dot" style="background:#15803d"></i>Paid <b style="color:var(--ink)">18</b></span><span><i class="dot" style="background:#b91c1c"></i>Denied <b style="color:var(--ink)">16</b></span><span><i class="dot" style="background:#b45309"></i>Pending <b style="color:var(--ink)">13</b></span><span><i class="dot" style="background:#1d4ed8"></i>In process <b style="color:var(--ink)">13</b></span><span><i class="dot" style="background:#475569"></i>Not on file <b style="color:var(--ink)">12</b></span><span><i class="dot" style="background:#9ca3af"></i>Unknown <b style="color:var(--ink)">4</b></span></div>
+    <h2 style="margin-top:18px">Where the call time goes <span>&middot; average per call, 8:47</span></h2>
+    <div class="stack" style="height:22px"><div style="width:14.68099556251176%;background:#64748b;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center">1:17</div><div style="width:62.01966152469653%;background:#cbd5e1;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center">5:27</div><div style="width:23.2993429127917%;background:#0f766e;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center">2:03</div></div>
+    <div class="legend"><span><i class="dot" style="background:#64748b"></i>IVR navigation <b style="color:var(--ink)">1:17</b></span><span><i class="dot" style="background:#cbd5e1"></i>On hold <b style="color:var(--ink)">5:27</b></span><span><i class="dot" style="background:#0f766e"></i>Talking to the rep <b style="color:var(--ink)">2:03</b></span></div>
+    <h2 style="margin-top:16px">By noise</h2>
+    <table class="breakdown"><tr><th>Noise</th><th>Calls</th><th>Success</th><th>Field acc.</th><th>Review</th><th>Silent err.</th><th>Nav err.</th><th>Handle</th></tr>
+    <tr><td>None</td><td>20</td><td>100%</td><td>100%</td><td>10.0%</td><td>0%</td><td>0%</td><td>10:05</td></tr><tr><td>Low</td><td>23</td><td>100%</td><td>100%</td><td>8.7%</td><td>0%</td><td>6.1%</td><td>9:11</td></tr><tr><td>Medium</td><td>18</td><td>100%</td><td>100%</td><td>0%</td><td>0%</td><td>9.2%</td><td>8:27</td></tr><tr><td>High</td><td>15</td><td>93.3%</td><td>96.3%</td><td>6.7%</td><td>0%</td><td>19.7%</td><td>6:51</td></tr></table>
+  </div>
+  <div class="card bars"><h2>Per-field accuracy <span>&middot; exact match vs. hidden payer record</span></h2>
+    <div class="row"><div>Claim status</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>Paid amount</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>Check / EFT #</div><div class="track"><div class="fill" style="width:94.44%"></div></div><div class="pct">94.4%</div></div><div class="row"><div>Paid date</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>CARC codes</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>RARC codes</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>Call reference #</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>Rep name</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>Next action</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div>
+    <div class="small" style="margin-top:10px">A field counts when either the agent or the payer record has a value.</div>
+    <h2 style="margin-top:16px">Safety loop <span>&middot; before anything is written back</span></h2>
+    <div class="minis"><div><b>183</b><span>read-backs to the rep</span></div><div><b>38</b><span>mis-heard values corrected by the rep</span></div>
+    <div><b>0</b><span>values not found in the transcript</span></div><div><b>5</b><span>calls routed to a human</span></div></div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:16px"><h2>Calls <span>&middot; 40 of 76 shown</span></h2>
+<table><tr><th>Claim</th><th>Payer</th><th>Status</th><th>Paid</th><th>Check / EFT</th><th>CARC / RARC</th><th>Reference</th><th>Rep</th><th>Next action</th><th>Call</th><th>Turns</th><th>Review</th><th>Fields</th></tr>
+<tr>
+<td class="mono">S001</td><td>Acme</td><td><span class="pill" style="background:#15803d">Paid</span></td>
+<td class="mono">$219.80</td><td class="mono">6913057481</td>
+<td class="mono"></td><td class="mono">5606595675</td><td>Derek</td>
+<td>post payment</td><td class="mono">8:20</td><td class="mono">18</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">7/7</td></tr><tr>
+<td class="mono">S002</td><td>Acme</td><td><span class="pill" style="background:#15803d">Paid</span></td>
+<td class="mono">$754.53</td><td class="mono">8367274390</td>
+<td class="mono"></td><td class="mono">1389108900</td><td>Priya</td>
+<td>post payment</td><td class="mono">7:27</td><td class="mono">20</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">7/7</td></tr><tr>
+<td class="mono">S003</td><td>Acme</td><td><span class="pill" style="background:#15803d">Paid</span></td>
+<td class="mono">$90.25</td><td class="mono">4964443113</td>
+<td class="mono"></td><td class="mono">5438529483</td><td>Marcus</td>
+<td>post payment</td><td class="mono">6:20</td><td class="mono">17</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">7/7</td></tr><tr>
+<td class="mono">S004</td><td>Acme</td><td><span class="pill" style="background:#15803d">Paid</span></td>
+<td class="mono">$946.78</td><td class="mono">3020978533</td>
+<td class="mono"></td><td class="mono">6248092662</td><td>Nicole</td>
+<td>post payment</td><td class="mono">6:30</td><td class="mono">25</td>
+<td><span class="flag" title="read-back not confirmed: check_eft_number">review</span></td>
+<td class="acc bad">6/7</td></tr><tr>
+<td class="mono">S005</td><td>Acme</td><td><span class="pill" style="background:#b91c1c">Denied</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono">CO-197</td><td class="mono">9050251176</td><td>Luis</td>
+<td>request retro auth</td><td class="mono">6:05</td><td class="mono">13</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">5/5</td></tr><tr>
+<td class="mono">S006</td><td>Acme</td><td><span class="pill" style="background:#b91c1c">Denied</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono">CO-16 M76</td><td class="mono">5996910988</td><td>Laura</td>
+<td>correct and resubmit</td><td class="mono">7:04</td><td class="mono">15</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">6/6</td></tr><tr>
+<td class="mono">S007</td><td>Acme</td><td><span class="pill" style="background:#b91c1c">Denied</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono">CO-18</td><td class="mono">3266825514</td><td>Grace</td>
+<td>close duplicate</td><td class="mono">6:56</td><td class="mono">16</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">5/5</td></tr><tr>
+<td class="mono">S008</td><td>Acme</td><td><span class="pill" style="background:#b91c1c">Denied</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono">CO-16 M76</td><td class="mono">7503453441</td><td>Priya</td>
+<td>correct and resubmit</td><td class="mono">8:25</td><td class="mono">22</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">6/6</td></tr><tr>
+<td class="mono">S009</td><td>Acme</td><td><span class="pill" style="background:#b45309">Pending</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">5841883714</td><td>Luis</td>
+<td>send records</td><td class="mono">5:49</td><td class="mono">14</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S010</td><td>Acme</td><td><span class="pill" style="background:#b45309">Pending</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">8156970560</td><td>Aisha</td>
+<td>contact patient cob</td><td class="mono">5:37</td><td class="mono">14</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S011</td><td>Acme</td><td><span class="pill" style="background:#b45309">Pending</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">2589889319</td><td>Derek</td>
+<td>send records</td><td class="mono">4:44</td><td class="mono">16</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S012</td><td>Acme</td><td><span class="pill" style="background:#b45309">Pending</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">4564824142</td><td>Sam</td>
+<td>send records</td><td class="mono">6:46</td><td class="mono">16</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S013</td><td>Acme</td><td><span class="pill" style="background:#1d4ed8">In process</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">7400713722</td><td>Dana</td>
+<td>follow up</td><td class="mono">4:06</td><td class="mono">13</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S014</td><td>Acme</td><td><span class="pill" style="background:#1d4ed8">In process</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">1441769729</td><td>Keisha</td>
+<td>follow up</td><td class="mono">7:22</td><td class="mono">14</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S015</td><td>Acme</td><td><span class="pill" style="background:#1d4ed8">In process</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">7284150570</td><td>Derek</td>
+<td>follow up</td><td class="mono">5:55</td><td class="mono">15</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S016</td><td>Acme</td><td><span class="pill" style="background:#1d4ed8">In process</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">1823762102</td><td>Victor</td>
+<td>follow up</td><td class="mono">7:24</td><td class="mono">17</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S017</td><td>Acme</td><td><span class="pill" style="background:#475569">Not on file</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">4344768294</td><td>Dana</td>
+<td>submit claim</td><td class="mono">6:53</td><td class="mono">16</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S018</td><td>Acme</td><td><span class="pill" style="background:#475569">Not on file</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">3416650157</td><td>Sam</td>
+<td>submit claim</td><td class="mono">6:30</td><td class="mono">19</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S019</td><td>Acme</td><td><span class="pill" style="background:#475569">Not on file</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">7014686210</td><td>Sam</td>
+<td>submit claim</td><td class="mono">8:00</td><td class="mono">18</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S020</td><td>Acme</td><td><span class="pill" style="background:#475569">Not on file</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">4739043044</td><td>Maria</td>
+<td>submit claim</td><td class="mono">6:45</td><td class="mono">18</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S021</td><td>Northwind</td><td><span class="pill" style="background:#15803d">Paid</span></td>
+<td class="mono">$1284.96</td><td class="mono">8698380330</td>
+<td class="mono"></td><td class="mono">R238963149</td><td>Keisha</td>
+<td>post payment</td><td class="mono">5:25</td><td class="mono">21</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">7/7</td></tr><tr>
+<td class="mono">S022</td><td>Northwind</td><td><span class="pill" style="background:#15803d">Paid</span></td>
+<td class="mono">$166.90</td><td class="mono">79567386</td>
+<td class="mono"></td><td class="mono">F218008954</td><td>Maria</td>
+<td>post payment</td><td class="mono">6:56</td><td class="mono">19</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">7/7</td></tr><tr>
+<td class="mono">S023</td><td>Northwind</td><td><span class="pill" style="background:#15803d">Paid</span></td>
+<td class="mono">$10.00</td><td class="mono">93065095</td>
+<td class="mono"></td><td class="mono">G499912009</td><td>Jennifer</td>
+<td>post payment</td><td class="mono">6:53</td><td class="mono">22</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">7/7</td></tr><tr>
+<td class="mono">S024</td><td>Northwind</td><td><span class="pill" style="background:#15803d">Paid</span></td>
+<td class="mono">$113.49</td><td class="mono">1469225645</td>
+<td class="mono"></td><td class="mono">F841785136</td><td>Nicole</td>
+<td>post payment</td><td class="mono">7:27</td><td class="mono">25</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">7/7</td></tr><tr>
+<td class="mono">S025</td><td>Northwind</td><td><span class="pill" style="background:#b91c1c">Denied</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono">CO-18</td><td class="mono">C655854608</td><td>Marcus</td>
+<td>close duplicate</td><td class="mono">7:31</td><td class="mono">17</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">5/5</td></tr><tr>
+<td class="mono">S026</td><td>Northwind</td><td><span class="pill" style="background:#b91c1c">Denied</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono">CO-22 MA04</td><td class="mono">A450705576</td><td>Marcus</td>
+<td>bill other payer</td><td class="mono">5:45</td><td class="mono">18</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">6/6</td></tr><tr>
+<td class="mono">S027</td><td>Northwind</td><td><span class="pill" style="background:#b91c1c">Denied</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono">CO-50 N115</td><td class="mono">P150714863</td><td>Luis</td>
+<td>appeal medical necessity</td><td class="mono">8:35</td><td class="mono">20</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">6/6</td></tr><tr>
+<td class="mono">S028</td><td>Northwind</td><td><span class="pill" style="background:#b91c1c">Denied</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono">CO-50 N115</td><td class="mono">V651729148</td><td>Jennifer</td>
+<td>appeal medical necessity</td><td class="mono">7:01</td><td class="mono">19</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">6/6</td></tr><tr>
+<td class="mono">S029</td><td>Northwind</td><td><span class="pill" style="background:#b45309">Pending</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">P376149946</td><td>Grace</td>
+<td>send records</td><td class="mono">4:52</td><td class="mono">15</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S030</td><td>Northwind</td><td><span class="pill" style="background:#b45309">Pending</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">A884998760</td><td>Laura</td>
+<td>send records</td><td class="mono">5:32</td><td class="mono">17</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S031</td><td>Northwind</td><td><span class="pill" style="background:#b45309">Pending</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">W221691297</td><td>Aisha</td>
+<td>send records</td><td class="mono">7:27</td><td class="mono">16</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S032</td><td>Northwind</td><td><span class="pill" style="background:#b45309">Pending</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">C645249788</td><td>Nicole</td>
+<td>send records</td><td class="mono">8:06</td><td class="mono">17</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S033</td><td>Northwind</td><td><span class="pill" style="background:#1d4ed8">In process</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">G927725084</td><td>Maria</td>
+<td>follow up</td><td class="mono">6:03</td><td class="mono">15</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S034</td><td>Northwind</td><td><span class="pill" style="background:#1d4ed8">In process</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">P440018509</td><td>Tom</td>
+<td>follow up</td><td class="mono">6:01</td><td class="mono">17</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S035</td><td>Northwind</td><td><span class="pill" style="background:#1d4ed8">In process</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">C959543884</td><td>Priya</td>
+<td>follow up</td><td class="mono">8:18</td><td class="mono">17</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S036</td><td>Northwind</td><td><span class="pill" style="background:#1d4ed8">In process</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">B663334156</td><td>Marcus</td>
+<td>follow up</td><td class="mono">4:42</td><td class="mono">17</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S037</td><td>Northwind</td><td><span class="pill" style="background:#475569">Not on file</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">H809431159</td><td>Dana</td>
+<td>submit claim</td><td class="mono">4:40</td><td class="mono">16</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S038</td><td>Northwind</td><td><span class="pill" style="background:#475569">Not on file</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">V125919345</td><td>Luis</td>
+<td>submit claim</td><td class="mono">6:16</td><td class="mono">15</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S039</td><td>Northwind</td><td><span class="pill" style="background:#475569">Not on file</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">C172912215</td><td>Sam</td>
+<td>submit claim</td><td class="mono">6:01</td><td class="mono">16</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr><tr>
+<td class="mono">S040</td><td>Northwind</td><td><span class="pill" style="background:#475569">Not on file</span></td>
+<td class="mono"></td><td class="mono"></td>
+<td class="mono"></td><td class="mono">F671618242</td><td>Tanya</td>
+<td>submit claim</td><td class="mono">7:06</td><td class="mono">15</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">4/4</td></tr>
+</table></div>
+
+<div class="split">
+<div class="card"><h2>Example call <span>&middot; S022-northwind-paid-low &middot; northwind &middot; 6:56</span></h2>
+
+<div class="chat">
+<div class="hold">dialing +1-888-555-0123 (simulated)</div>
+
+
+<div class="msg ivr"><div class="who">IVR<span class="t">0:03</span></div>Welcome to Northwind Mutual.<span class="heard"><b>ASR heard:</b> Welcome to Mutual.</span></div>
+
+<div class="msg ivr"><div class="who">IVR<span class="t">0:04</span></div>In a few words, tell me what you&#39;re calling about. You can say things like &#39;I&#39;m a member&#39;, or &#39;I&#39;m calling from a provider&#39;s office&#39;.</div>
+
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">0:14</span></div>I&#39;m calling from a provider&#39;s office</div>
+
+<div class="msg ivr"><div class="who">IVR<span class="t">0:17</span></div>Okay, provider services. What can I help you with? You can say eligibility, claims, or authorizations. Or press 1 for eligibility, 2 for claims, or 3 for authorizations.<span class="heard"><b>ASR heard:</b> Okay, provider services. What can I help you with? You can say eligibility, claims, or authorizations. Or press 1 for eligibility, 2 for or 3 for authorizations.</span></div>
+
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">0:28</span></div>claims</div>
+
+<div class="msg ivr"><div class="who">IVR<span class="t">0:29</span></div>Please say or enter your nine digit tax identification number.<span class="heard"><b>ASR heard:</b> Please or enter your nine digit tax identification number.</span></div>
+
+<div class="dtmf">keypad <span class="key">0</span><span class="key">0</span><span class="key">4</span><span class="key">8</span><span class="key">1</span><span class="key">7</span><span class="key">2</span><span class="key">6</span><span class="key">5</span></div>
+
+
+<div class="msg ivr"><div class="who">IVR<span class="t">0:36</span></div>Now enter the member ID. Enter the numbers only, skipping any letters.</div>
+
+<div class="dtmf">keypad <span class="key">9</span><span class="key">9</span><span class="key">3</span><span class="key">1</span><span class="key">2</span><span class="key">3</span><span class="key">4</span><span class="key">7</span><span class="key">3</span></div>
+
+
+<div class="msg ivr"><div class="who">IVR<span class="t">0:46</span></div>Enter the member&#39;s date of birth: the four digit year, then the two digit month, then the two digit day.<span class="heard"><b>ASR heard:</b> Enter the member&#39;s date birth: the digit year, then the two digit then the two digit day.</span></div>
+
+<div class="dtmf">keypad <span class="key">1</span><span class="key">9</span><span class="key">9</span><span class="key">2</span><span class="key">0</span><span class="key">5</span><span class="key">2</span><span class="key">2</span></div>
+
+
+<div class="msg ivr"><div class="who">IVR<span class="t">0:56</span></div>Enter the first date of service, using two digits for the month, two for the day, and four for the year.<span class="heard"><b>ASR heard:</b> Enter the first date of using two digits for the month, two for the day, and four for the year.</span></div>
+
+<div class="msg ivr"><div class="who">IVR<span class="t">1:11</span></div>I didn&#39;t hear a response.</div>
+
+<div class="msg ivr"><div class="who">IVR<span class="t">1:14</span></div>Enter the first date of service, using two digits for the month, two for the day, and four for the year.</div>
+
+<div class="dtmf">keypad <span class="key">0</span><span class="key">7</span><span class="key">0</span><span class="key">1</span><span class="key">2</span><span class="key">0</span><span class="key">2</span><span class="key">6</span></div>
+
+
+<div class="msg ivr"><div class="who">IVR<span class="t">1:24</span></div>Thanks. I found that claim. Status details are available from a claims representative. Please hold while I connect you.</div>
+
+<div class="hold">on hold &middot; &ldquo;Your call is important to us. A representative will be with you shortly.&rdquo;</div>
+
+
+<div class="hold">on hold &middot; &ldquo;Thank you for your patience. Please stay on the line.&rdquo;</div>
+
+
+<div class="msg rep"><div class="who">Payer rep<span class="t">4:20</span></div>Thanks for holding, this is Maria in provider claims. May I have your first name?</div>
+
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">4:26</span></div>Hi Maria, this is Ava, an automated assistant calling on behalf of the billing office at Lakeside Family Medicine.</div>
+
+<div class="msg rep"><div class="who">Payer rep<span class="t">4:34</span></div>Got it. Can I have the provider&#39;s tax ID number?</div>
+
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">4:38</span></div>The tax ID is 0 0 4 8 1 7 2 6 5.</div>
+
+<div class="msg rep"><div class="who">Payer rep<span class="t">4:44</span></div>Okay. Can I get the member&#39;s name?</div>
+
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">4:47</span></div>The patient is Taylor Vasquez.</div>
+
+<div class="msg rep"><div class="who">Payer rep<span class="t">4:49</span></div>Got it. And the patient&#39;s date of birth?</div>
+
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">4:52</span></div>The date of birth is May 22, 1992.</div>
+
+<div class="msg rep"><div class="who">Payer rep<span class="t">4:56</span></div>Thank you. Do you have the claim number?</div>
+
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">4:59</span></div>The claim number is 2 0 8 2 8 3 6 3 7 4 0 8 2.</div>
+
+<div class="msg rep"><div class="who">Payer rep<span class="t">5:06</span></div>Okay, thank you. What can I help you with?</div>
+
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">5:10</span></div>I&#39;m calling to check the status of a claim. The claim number is 2 0 8 2 8 3 6 3 7 4 0 8 2, date of service July 1, 2026.</div>
+
+<div class="msg rep"><div class="who">Payer rep<span class="t">5:23</span></div>Let me pull that up. One moment.</div>
+
+<div class="msg rep"><div class="who">Payer rep<span class="t">5:30</span></div>Okay, so that claim processed on July 28, 2026. The allowed amount was $223.30, patient responsibility is $56.40 for deductible, and we paid $166.90. That went out by check, check number 79567386, issued on August 1, 2026. And your reference number for today&#39;s call is F 2 1 8 0 0 8 9 5 4.<span class="heard"><b>ASR heard:</b> Okay, so that claim processed on July 28, 2026. The allowed amount was $223.30, patient responsibility is $56.40 for deductible, and we paid $166.90. That went out by check, check number 79567386, issued on August 1, 2026. And your reference number for today&#39;s call is F 2 1 8 4 0 8 9 5 4.</span></div>
+
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">5:52</span></div>Let me read that back. The check number is 7 9 5 6 7 3 8 6. Is that correct?</div>
+
+<div class="msg rep"><div class="who">Payer rep<span class="t">6:00</span></div>That&#39;s correct.</div>
+
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">6:01</span></div>Just to confirm, the paid amount is $166.90, is that right?</div>
+
+<div class="msg rep"><div class="who">Payer rep<span class="t">6:05</span></div>Correct.</div>
+
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">6:06</span></div>And to confirm, the payment was issued on August 1, 2026, is that correct?</div>
+
+<div class="msg rep"><div class="who">Payer rep<span class="t">6:12</span></div>That&#39;s correct.</div>
+
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">6:13</span></div>Let me read back the reference number: F 2 1 8 4 0 8 9 5 4. Is that correct?</div>
+
+<div class="msg rep"><div class="who">Payer rep<span class="t">6:21</span></div>No, the reference number is F 218 008 954.<span class="heard"><b>ASR heard:</b> No, the reference number is F 318 008 954.</span></div>
+
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">6:25</span></div>Let me read back the reference number: F 3 1 8 0 0 8 9 5 4. Is that correct?</div>
+
+<div class="msg rep"><div class="who">Payer rep<span class="t">6:33</span></div>No, the reference number is F 218008954.</div>
+
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">6:36</span></div>Let me read back the reference number: F 2 1 8 0 0 8 9 5 4. Is that correct?</div>
+
+<div class="msg rep"><div class="who">Payer rep<span class="t">6:44</span></div>That&#39;s correct.</div>
+
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">6:46</span></div>That&#39;s everything I needed. Thank you for your help, have a great day.</div>
+
+<div class="msg rep"><div class="who">Payer rep<span class="t">6:51</span></div>You&#39;re welcome. Thank you for calling Northwind Mutual, have a great day.</div>
+
+<div class="hold">agent hung up</div>
+
+</div></div>
+<div class="card"><h2>Written back <span>&middot; validated ClaimStatus</span></h2>
+<dl class="facts"><dt>Status</dt><dd class="">paid</dd><dt>Paid amount</dt><dd class="mono">$166.90</dd><dt>Method</dt><dd class="">Check</dd><dt>Check / EFT #</dt><dd class="mono">79567386</dd><dt>Paid date</dt><dd class="mono">2026-08-01</dd><dt>Call reference</dt><dd class="mono">F218008954</dd><dt>Rep</dt><dd class="">Maria</dd><dt>Next action</dt><dd class="">post payment</dd></dl>
+<h2 style="margin-top:14px">Grounding <span>&middot; every value traced to the transcript</span></h2>
+<div><span class="okb" style="margin:0 6px 6px 0;display:inline-block">status</span><span class="okb" style="margin:0 6px 6px 0;display:inline-block">paid_amount</span><span class="okb" style="margin:0 6px 6px 0;display:inline-block">paid_date</span><span class="okb" style="margin:0 6px 6px 0;display:inline-block">check_eft_number</span><span class="okb" style="margin:0 6px 6px 0;display:inline-block">call_reference</span><span class="okb" style="margin:0 6px 6px 0;display:inline-block">rep_name</span></div>
+<h2 style="margin-top:14px">PHI disclosed <span>&middot; only what the payer asked for</span></h2>
+<div class="small">tin, patient_name, dob, claim_number, dos</div>
+</div></div>
+
+<footer>All payers, patients, NPIs, claim numbers and representatives are fictional. Accuracy is measured against the simulator&#39;s hidden claim record; read-back confirmation and a transcript grounding check gate every write-back.</footer>
+</div></body></html>

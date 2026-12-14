@@ -32,7 +32,10 @@ def cmd_gen(a) -> None:
     data_gen.write_demo_worklist(Path(a.data_dir))
     sc = data_gen.make_scenarios(a.seed)
     data_gen.save_scenarios(sc, Path(a.scenarios))
-    print(f"wrote {a.data_dir}/worklist.csv, {a.data_dir}/payer_truth.json and {len(sc)} scenarios -> {a.scenarios}")
+    ho = data_gen.make_scenarios(a.holdout_seed)
+    data_gen.save_scenarios(ho, Path(a.holdout))
+    print(f"wrote {a.data_dir}/worklist.csv, {a.data_dir}/payer_truth.json, {len(sc)} dev scenarios -> {a.scenarios} "
+          f"and {len(ho)} held-out scenarios -> {a.holdout}")
 
 
 def cmd_run(a) -> None:
@@ -97,11 +100,15 @@ def main(argv: list[str] | None = None) -> None:
     g.add_argument("--data-dir", default="data")
     g.add_argument("--scenarios", default="evals/scenarios.jsonl")
     g.add_argument("--seed", type=int, default=7)
+    g.add_argument("--holdout", default="evals/scenarios_holdout.jsonl",
+                   help="same generator, different seed; never looked at while developing the agent")
+    g.add_argument("--holdout-seed", type=int, default=2027)
     g.set_defaults(fn=cmd_gen)
 
     def llm_args(sp):
-        sp.add_argument("--nlu", choices=["rules", "mlx", "openai"], default="rules",
-                        help="rep understanding: regex baseline, local MLX LLM, or OpenAI-compatible server (vLLM)")
+        sp.add_argument("--nlu", choices=["rules", "mlx", "mlx-pure", "openai", "openai-pure"], default="rules",
+                        help="rep understanding: regex baseline, local MLX LLM (+regex guardrails), or an "
+                             "OpenAI-compatible server such as vLLM; '-pure' disables the regex fill-in (ablation)")
         sp.add_argument("--model", help="LLM id (default mlx-community/Qwen3-4B-Instruct-2507-4bit)")
         sp.add_argument("--base-url", help="OpenAI-compatible base URL, e.g. http://gpu-box:8000/v1")
 

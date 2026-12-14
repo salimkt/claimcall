@@ -16,7 +16,7 @@ import re
 import time
 from typing import Protocol
 
-from .nlu import REQUEST_PATTERNS, NLUContext, NLUResult, RulesNLU
+from .nlu import REQUEST_PATTERNS, WAIT_RE, NLUContext, NLUResult, RulesNLU
 
 EXTRA_EVIDENCE = {"purpose": r"|help|calling about|calling for|reason for", "caller_name": r"|\bname\b",
                   "dob": r"|birth", "claim_number": r"|claim"}
@@ -147,9 +147,17 @@ def _parse_json(text: str) -> dict:
 
 
 class LLMNLU:
-    def __init__(self, llm: LLM):
+    """LLM understanding with deterministic guardrails.
+
+    hybrid=True (default): slots the LLM missed are filled from the regex NLU, and read-back
+    confirmations use the regex verdict when the LLM gives none. hybrid=False is the ablation
+    that measures the raw model.
+    """
+
+    def __init__(self, llm: LLM, hybrid: bool = True):
         self.llm = llm
-        self.name = f"llm:{llm.name}"
+        self.hybrid = hybrid
+        self.name = f"llm:{llm.name}" + ("+rules" if hybrid else "")
         self.fallback = RulesNLU()
         self.fallbacks = 0
         self.turns = 0
@@ -173,13 +181,19 @@ class LLMNLU:
         reqs = [r for r in data.get("requests", []) or []
                 if r in REQS and re.search(REQUEST_PATTERNS[r] + EXTRA_EVIDENCE.get(r, ""), low)]
         conf = data.get("confirm")
-        rules_conf = self.fallback.parse(text, ctx).confirm if ctx.awaiting_readback else None
-        if conf is True and rules_conf is False:
+        rules = self.fallback.parse(text, ctx)
+        if conf is True and rules.confirm is False:
             conf = False  # conservative: never confirm a read-back the rep may have rejected
+        if self.hybrid:
+            if conf is None:
+                conf = rules.confirm
+            for k, v in rules.facts.items():
+                facts.setdefault(k, v)
+            reqs += [r for r in rules.requests if r not in reqs]
         return NLUResult(
             facts=facts, requests=reqs,
             confirm=conf if isinstance(conf, bool) and ctx.awaiting_readback else None,
-            waiting=bool(data.get("waiting")) and not facts and not reqs,
+            waiting=bool(data.get("waiting")) and not facts and not reqs and bool(WAIT_RE.search(text)),
             transfer=bool(data.get("transfer")),
             reply=data.get("reply") if isinstance(data.get("reply"), str) else None,
             source="llm",

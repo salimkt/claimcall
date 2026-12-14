@@ -54,7 +54,12 @@ TRANSFER_RE = re.compile(r"transfer you|transferring|let me transfer|i'll transf
 GOODBYE_RE = re.compile(r"have a (great|good|nice) day|goodbye|thank you for calling", re.I)
 NAME_RE = re.compile(r"\b(?:[Mm]y name is|[Tt]his is|you're speaking with|[Ii]t's)\s+([A-Z][a-z]+)|\b([A-Z][a-z]+) speaking\b")
 NAME_STOP = {"Acme", "Northwind", "Pinecrest", "Provider", "Claims", "The", "Health", "Mutual", "Thank", "Ava",
-             "Okay", "Sorry", "Correct", "Yes", "No", "That", "Paid", "Your", "Calling"}
+             "Okay", "Sorry", "Correct", "Yes", "No", "That", "Paid", "Your", "Calling",
+             # sentence starters the ASR can leave right after "this is" when it drops the name
+             "Can", "May", "Could", "Would", "What", "Whats", "How", "Who", "Where", "When", "Why", "And", "Is",
+             "It", "Its", "Hi", "Hello", "Thanks", "Let", "Please", "Before", "Do", "Did", "Sure", "One", "In",
+             "With", "From", "For", "Speaking", "Good", "Morning", "Afternoon", "Welcome", "This", "Our", "We",
+             "Are", "Am", "Have", "Got", "Just", "So", "Well", "Now", "Here", "There", "Again", "Today"}
 
 
 @dataclass

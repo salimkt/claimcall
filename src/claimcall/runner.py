@@ -24,10 +24,12 @@ def make_nlu(kind: str, model: str | None = None, base_url: str | None = None):
         return RulesNLU()
     from .agent.llm import DEFAULT_MLX_MODEL, LLMNLU, MLXLLM, OpenAICompatLLM
 
-    if kind == "mlx":
-        return LLMNLU(MLXLLM(model or DEFAULT_MLX_MODEL))
-    if kind == "openai":
-        return LLMNLU(OpenAICompatLLM(base_url or "http://localhost:8000/v1", model or "Qwen/Qwen3-4B-Instruct-2507"))
+    hybrid = not kind.endswith("-pure")
+    if kind.startswith("mlx"):
+        return LLMNLU(MLXLLM(model or DEFAULT_MLX_MODEL), hybrid=hybrid)
+    if kind.startswith("openai"):
+        return LLMNLU(OpenAICompatLLM(base_url or "http://localhost:8000/v1", model or "Qwen/Qwen3-4B-Instruct-2507"),
+                      hybrid=hybrid)
     raise ValueError(kind)
 
 

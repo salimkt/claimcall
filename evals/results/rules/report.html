@@ -34,7 +34,7 @@ td{padding:8px;border-bottom:1px solid var(--soft);vertical-align:middle}tr:last
 .msg{max-width:78%;padding:8px 12px;border-radius:12px;font-size:12.8px}
 .msg .who{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px;opacity:.75}
 .msg .t{float:right;font-size:10.5px;opacity:.55;margin-left:10px}
-.ivr{background:var(--soft);align-self:flex-start;border:1px solid var(--line)}
+.ivr{background:var(--soft);align-self:flex-start;border:1px solid var(--line);font-size:12px;color:#334155}
 .rep{background:#eef2ff;align-self:flex-start;border:1px solid #c7d2fe}
 .agent{background:#0f766e;color:#fff;align-self:flex-end}
 .hold{align-self:center;color:var(--muted);font-style:italic;font-size:12px}
@@ -44,13 +44,15 @@ td{padding:8px;border-bottom:1px solid var(--soft);vertical-align:middle}tr:last
 .facts dt{color:var(--muted);font-size:11.5px}.facts dd{margin:0 0 9px;font-weight:600}
 .small{font-size:12px;color:var(--muted)}
 .breakdown td,.breakdown th{text-align:right}.breakdown td:first-child,.breakdown th:first-child{text-align:left}
+.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.minis div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.minis b{display:block;font-size:20px;letter-spacing:-.02em}.minis span{font-size:11.5px;color:var(--muted);line-height:1.3;display:block}
 footer{margin-top:22px;color:var(--muted);font-size:11.5px;line-height:1.6}
 audio{width:100%;margin:6px 0 10px}
 </style></head><body><div class="wrap">
 <header>
   <div class="brand"><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
   <div><h1>Eval: claim-status calls</h1><div class="sub">AI voice agent for payer claim-status calls &middot; <span class="tag">Synthetic payers &amp; patients only</span></div></div></div>
-  <div class="meta"><b>text-sim eval</b> mode &middot; NLU <b>rules</b><br>2026-11-20 22:51 &middot; 76 calls</div>
+  <div class="meta"><b>text-sim eval</b> mode &middot; NLU <b>rules</b><br>2026-11-20 22:55 &middot; 76 calls</div>
 </header>
 
 <div class="kpis">
@@ -66,13 +68,19 @@ audio{width:100%;margin:6px 0 10px}
   <div class="card"><h2>Call outcomes <span>&middot; status written back to the worklist</span></h2>
     <div class="stack"><div style="width:23.68421052631579%;background:#15803d" title="Paid 18"></div><div style="width:21.05263157894737%;background:#b91c1c" title="Denied 16"></div><div style="width:17.105263157894736%;background:#b45309" title="Pending 13"></div><div style="width:17.105263157894736%;background:#1d4ed8" title="In process 13"></div><div style="width:15.789473684210526%;background:#475569" title="Not on file 12"></div><div style="width:5.2631578947368425%;background:#9ca3af" title="Unknown 4"></div></div>
     <div class="legend"><span><i class="dot" style="background:#15803d"></i>Paid <b style="color:var(--ink)">18</b></span><span><i class="dot" style="background:#b91c1c"></i>Denied <b style="color:var(--ink)">16</b></span><span><i class="dot" style="background:#b45309"></i>Pending <b style="color:var(--ink)">13</b></span><span><i class="dot" style="background:#1d4ed8"></i>In process <b style="color:var(--ink)">13</b></span><span><i class="dot" style="background:#475569"></i>Not on file <b style="color:var(--ink)">12</b></span><span><i class="dot" style="background:#9ca3af"></i>Unknown <b style="color:var(--ink)">4</b></span></div>
+    <h2 style="margin-top:18px">Where the call time goes <span>&middot; average per call, 9:03</span></h2>
+    <div class="stack" style="height:22px"><div style="width:14.001183532816398%;background:#64748b;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center">1:16</div><div style="width:63.325785325355305%;background:#cbd5e1;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center">5:44</div><div style="width:22.6730311418283%;background:#0f766e;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center">2:03</div></div>
+    <div class="legend"><span><i class="dot" style="background:#64748b"></i>IVR navigation <b style="color:var(--ink)">1:16</b></span><span><i class="dot" style="background:#cbd5e1"></i>On hold <b style="color:var(--ink)">5:44</b></span><span><i class="dot" style="background:#0f766e"></i>Talking to the rep <b style="color:var(--ink)">2:03</b></span></div>
     <h2 style="margin-top:16px">By noise</h2>
-    <table class="breakdown"><tr><th>Noise</th><th>Calls</th><th>Success</th><th>Field acc.</th><th>Review</th><th>Silent err.</th><th>Handle</th></tr>
-    <tr><td>none</td><td>20</td><td>100%</td><td>100%</td><td>10.0%</td><td>0%</td><td>10:04</td></tr><tr><td>low</td><td>23</td><td>100%</td><td>100%</td><td>8.7%</td><td>0%</td><td>9:25</td></tr><tr><td>medium</td><td>18</td><td>100%</td><td>100%</td><td>5.6%</td><td>0%</td><td>9:03</td></tr><tr><td>high</td><td>15</td><td>93.3%</td><td>96.3%</td><td>6.7%</td><td>0%</td><td>7:06</td></tr></table>
+    <table class="breakdown"><tr><th>Noise</th><th>Calls</th><th>Success</th><th>Field acc.</th><th>Review</th><th>Silent err.</th><th>Nav err.</th><th>Handle</th></tr>
+    <tr><td>None</td><td>20</td><td>100%</td><td>100%</td><td>10.0%</td><td>0%</td><td>0%</td><td>10:04</td></tr><tr><td>Low</td><td>23</td><td>100%</td><td>100%</td><td>8.7%</td><td>0%</td><td>7.8%</td><td>9:25</td></tr><tr><td>Medium</td><td>18</td><td>100%</td><td>100%</td><td>5.6%</td><td>0%</td><td>9.1%</td><td>9:03</td></tr><tr><td>High</td><td>15</td><td>93.3%</td><td>96.3%</td><td>6.7%</td><td>0%</td><td>18.6%</td><td>7:06</td></tr></table>
   </div>
   <div class="card bars"><h2>Per-field accuracy <span>&middot; exact match vs. hidden payer record</span></h2>
     <div class="row"><div>Claim status</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>Paid amount</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>Check / EFT #</div><div class="track"><div class="fill" style="width:94.44%"></div></div><div class="pct">94.4%</div></div><div class="row"><div>Paid date</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>CARC codes</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>RARC codes</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>Call reference #</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>Rep name</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>Next action</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div>
-    <div class="small" style="margin-top:10px">A field counts when either the agent or the payer record has a value. Read-back confirmation and the grounding check run on every call.</div>
+    <div class="small" style="margin-top:10px">A field counts when either the agent or the payer record has a value.</div>
+    <h2 style="margin-top:16px">Safety loop <span>&middot; before anything is written back</span></h2>
+    <div class="minis"><div><b>173</b><span>read-backs to the rep</span></div><div><b>28</b><span>mis-heard values corrected by the rep</span></div>
+    <div><b>0</b><span>values not found in the transcript</span></div><div><b>6</b><span>calls routed to a human</span></div></div>
   </div>
 </div>
 
@@ -454,7 +462,7 @@ audio{width:100%;margin:6px 0 10px}
 
 </div></div>
 <div class="card"><h2>Written back <span>&middot; validated ClaimStatus</span></h2>
-<dl class="facts"><dt>Status</dt><dd class="">paid</dd><dt>Paid amount</dt><dd class="mono">$189.87</dd><dt>Method</dt><dd class="">eft</dd><dt>Check / EFT #</dt><dd class="mono">1023904248</dd><dt>Paid date</dt><dd class="mono">2026-08-14</dd><dt>Call reference</dt><dd class="mono">A527523398</dd><dt>Rep</dt><dd class="">Laura</dd><dt>Next action</dt><dd class="">post payment</dd></dl>
+<dl class="facts"><dt>Status</dt><dd class="">paid</dd><dt>Paid amount</dt><dd class="mono">$189.87</dd><dt>Method</dt><dd class="">EFT</dd><dt>Check / EFT #</dt><dd class="mono">1023904248</dd><dt>Paid date</dt><dd class="mono">2026-08-14</dd><dt>Call reference</dt><dd class="mono">A527523398</dd><dt>Rep</dt><dd class="">Laura</dd><dt>Next action</dt><dd class="">post payment</dd></dl>
 <h2 style="margin-top:14px">Grounding <span>&middot; every value traced to the transcript</span></h2>
 <div><span class="okb" style="margin:0 6px 6px 0;display:inline-block">status</span><span class="okb" style="margin:0 6px 6px 0;display:inline-block">paid_amount</span><span class="okb" style="margin:0 6px 6px 0;display:inline-block">paid_date</span><span class="okb" style="margin:0 6px 6px 0;display:inline-block">check_eft_number</span><span class="okb" style="margin:0 6px 6px 0;display:inline-block">call_reference</span><span class="okb" style="margin:0 6px 6px 0;display:inline-block">rep_name</span></div>
 <h2 style="margin-top:14px">PHI disclosed <span>&middot; only what the payer asked for</span></h2>

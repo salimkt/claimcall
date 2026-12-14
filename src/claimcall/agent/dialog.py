@@ -197,7 +197,9 @@ class RepDialog:
             return Reply(hold=True)
         if re.search(r"please hold|please stay on the line", self.rep_utts[-1], re.I) and not res.facts \
                 and not res.requests:
-            return Reply(hold=True)   # rep put us on hold (maybe a transfer the ASR garbled)
+            # the rep put us on hold, maybe a transfer the ASR garbled: whoever picks up may be someone else
+            self.facts.pop("rep_name", None)
+            return Reply(hold=True)
         if self.closing_sent:
             return Reply(hangup=True)
         changed = self._merge(res)
@@ -239,9 +241,9 @@ class RepDialog:
                     parts.append(a)
         if parts:
             return Reply(say=" ".join(parts))
-        if res.waiting:
-            return Reply(wait=True)
         said = self.rep_utts[-1]
+        if res.waiting and not STILL_THERE_RE.search(said):
+            return Reply(wait=True)
         if REPEAT_RE.search(said) and self.last_agent and not res.facts:
             self.clarify += 1
             if self.clarify <= 2:

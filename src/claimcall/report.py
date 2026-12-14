@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -53,7 +54,7 @@ td{padding:8px;border-bottom:1px solid var(--soft);vertical-align:middle}tr:last
 .msg{max-width:78%;padding:8px 12px;border-radius:12px;font-size:12.8px}
 .msg .who{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px;opacity:.75}
 .msg .t{float:right;font-size:10.5px;opacity:.55;margin-left:10px}
-.ivr{background:var(--soft);align-self:flex-start;border:1px solid var(--line)}
+.ivr{background:var(--soft);align-self:flex-start;border:1px solid var(--line);font-size:12px;color:#334155}
 .rep{background:#eef2ff;align-self:flex-start;border:1px solid #c7d2fe}
 .agent{background:#0f766e;color:#fff;align-self:flex-end}
 .hold{align-self:center;color:var(--muted);font-style:italic;font-size:12px}
@@ -63,6 +64,8 @@ td{padding:8px;border-bottom:1px solid var(--soft);vertical-align:middle}tr:last
 .facts dt{color:var(--muted);font-size:11.5px}.facts dd{margin:0 0 9px;font-weight:600}
 .small{font-size:12px;color:var(--muted)}
 .breakdown td,.breakdown th{text-align:right}.breakdown td:first-child,.breakdown th:first-child{text-align:left}
+.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.minis div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.minis b{display:block;font-size:20px;letter-spacing:-.02em}.minis span{font-size:11.5px;color:var(--muted);line-height:1.3;display:block}
 footer{margin-top:22px;color:var(--muted);font-size:11.5px;line-height:1.6}
 audio{width:100%;margin:6px 0 10px}
 </style></head><body><div class="wrap">
@@ -85,13 +88,19 @@ audio{width:100%;margin:6px 0 10px}
   <div class="card"><h2>Call outcomes <span>&middot; status written back to the worklist</span></h2>
     <div class="stack">{% for s,c in outcome %}<div style="width:{{ 100*c/n }}%;background:{{ colors[s] }}" title="{{ labels[s] }} {{ c }}"></div>{% endfor %}</div>
     <div class="legend">{% for s,c in outcome %}<span><i class="dot" style="background:{{ colors[s] }}"></i>{{ labels[s] }} <b style="color:var(--ink)">{{ c }}</b></span>{% endfor %}</div>
+    <h2 style="margin-top:18px">Where the call time goes <span>&middot; average per call, {{ mmss(time_total) }}</span></h2>
+    <div class="stack" style="height:22px">{% for k,v,c in time_split %}<div style="width:{{ 100*v/time_total if time_total else 0 }}%;background:{{ c }};color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center">{{ mmss(v) if v/time_total > 0.12 else '' }}</div>{% endfor %}</div>
+    <div class="legend">{% for k,v,c in time_split %}<span><i class="dot" style="background:{{ c }}"></i>{{ k }} <b style="color:var(--ink)">{{ mmss(v) }}</b></span>{% endfor %}</div>
     {% if breakdown %}<h2 style="margin-top:16px">{{ breakdown_title }}</h2>
-    <table class="breakdown"><tr><th>{{ breakdown_key }}</th><th>Calls</th><th>Success</th><th>Field acc.</th><th>Review</th><th>Silent err.</th><th>Handle</th></tr>
-    {% for k,v in breakdown %}<tr><td>{{ k }}</td><td>{{ v.n }}</td><td>{{ pct(v.task_success) }}</td><td>{{ pct(v.field_accuracy_macro) }}</td><td>{{ pct(v.review_rate) }}</td><td>{{ pct(v.silent_error_rate) }}</td><td>{{ mmss(v.avg_handle_s) }}</td></tr>{% endfor %}</table>{% endif %}
+    <table class="breakdown"><tr><th>{{ breakdown_key }}</th><th>Calls</th><th>Success</th><th>Field acc.</th><th>Review</th><th>Silent err.</th><th>Nav err.</th><th>Handle</th></tr>
+    {% for k,v in breakdown %}<tr><td>{{ k|replace('_',' ')|capitalize }}</td><td>{{ v.n }}</td><td>{{ pct(v.task_success) }}</td><td>{{ pct(v.field_accuracy_macro) }}</td><td>{{ pct(v.review_rate) }}</td><td>{{ pct(v.silent_error_rate) }}</td><td>{{ pct(v.nav_error_rate) }}</td><td>{{ mmss(v.avg_handle_s) }}</td></tr>{% endfor %}</table>{% endif %}
   </div>
   <div class="card bars"><h2>Per-field accuracy <span>&middot; exact match vs. hidden payer record</span></h2>
     {% for f in fields %}{% set v = o.field_accuracy[f] %}<div class="row"><div>{{ flabels[f] }}</div><div class="track"><div class="fill" style="width:{{ 100*(v or 0) }}%"></div></div><div class="pct">{{ pct(v) }}</div></div>{% endfor %}
-    <div class="small" style="margin-top:10px">A field counts when either the agent or the payer record has a value. Read-back confirmation and the grounding check run on every call.</div>
+    <div class="small" style="margin-top:10px">A field counts when either the agent or the payer record has a value.</div>
+    <h2 style="margin-top:16px">Safety loop <span>&middot; before anything is written back</span></h2>
+    <div class="minis"><div><b>{{ safety.readbacks }}</b><span>read-backs to the rep</span></div><div><b>{{ safety.corrections }}</b><span>mis-heard values corrected by the rep</span></div>
+    <div><b>{{ safety.ungrounded }}</b><span>values not found in the transcript</span></div><div><b>{{ safety.flagged }}</b><span>calls routed to a human</span></div></div>
   </div>
 </div>
 
@@ -137,7 +146,7 @@ def _mmss(s) -> str:
 
 
 def render(records: list[dict], summary: dict, meta: dict, out: Path, title: str = "Claim-status call report",
-           example_id: str | None = None, breakdown_key: str | None = None, max_rows: int = 40,
+           example_id: str | None = None, breakdown_key: str | None = "payer", max_rows: int = 40,
            footnote: str = "") -> Path:
     o = summary["overall"]
     n = o["n"]
@@ -172,7 +181,36 @@ def render(records: list[dict], summary: dict, meta: dict, out: Path, title: str
                 v = ", ".join(v)
             if k == "paid_amount":
                 v = f"${v}"
+            if k == "payment_method":
+                v = str(v).upper() if v == "eft" else str(v).capitalize()
             facts.append((label, str(v).replace("_", " ") if k in ("status", "next_action") else v))
+    ivr_t = hold_t = rep_t = 0.0
+    for r in records:
+        dur, hold = r["result"]["call_duration_s"], r["result"]["hold_s"]
+        first_rep = next((e["t"] for e in r["transcript"] if e["who"] == "rep"), None)
+        if first_rep is None:
+            ivr_t += max(0.0, dur - hold)
+        else:
+            ivr_t += max(0.0, first_rep - hold)
+            rep_t += max(0.0, dur - first_rep)
+        hold_t += hold
+    rb = corr = 0
+    for r in records:
+        prev_rb = False
+        for e in r["transcript"]:
+            if e["who"] == "agent":
+                prev_rb = bool(re.search(r"read (that|it)? ?back|to confirm", e["text"], re.I))
+                rb += prev_rb
+            elif e["who"] == "rep" and prev_rb:
+                corr += bool(re.match(r"\s*no\b", e["text"], re.I))
+                prev_rb = False
+    safety = {"readbacks": rb, "corrections": corr,
+              "ungrounded": sum(1 for r in records for v in r["result"]["grounding"].values() if not v),
+              "flagged": sum(1 for r in records if r["result"]["needs_review"])}
+    k = max(1, len(records))
+    time_split = [("IVR navigation", ivr_t / k, "#64748b"), ("On hold", hold_t / k, "#cbd5e1"),
+                  ("Talking to the rep", rep_t / k, "#0f766e")]
+    time_total = sum(v for _, v, _ in time_split)
     breakdown = None
     if breakdown_key and f"by_{breakdown_key}" in summary:
         order = {"none": 0, "low": 1, "medium": 2, "high": 3}
@@ -184,7 +222,8 @@ def render(records: list[dict], summary: dict, meta: dict, out: Path, title: str
         n=n, o=o, outcome=outcome, colors=STATUS_COLORS, labels=STATUS_LABEL, fields=SCORED_FIELDS,
         flabels=FIELD_LABEL, calls=calls, example=ex, example_facts=facts,
         mono_keys={"Paid amount", "Check / EFT #", "Paid date", "CARC", "RARC", "Call reference"},
-        breakdown=breakdown, breakdown_key=(breakdown_key or "").capitalize(),
+        breakdown=breakdown, breakdown_key=(breakdown_key or "").capitalize(), time_split=time_split,
+        time_total=time_total, safety=safety,
         breakdown_title=f"By {breakdown_key}" if breakdown_key else "",
         footnote=footnote or ("All payers, patients, NPIs, claim numbers and representatives are fictional. "
                               "Accuracy is measured against the simulator's hidden claim record; read-back "

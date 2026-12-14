@@ -30,7 +30,7 @@ def next_action(status: ClaimState, carc_codes: list[str] | None = None, pending
         r = (pending_reason or "").lower()
         if re.search(r"coordination|benefits|\bcob\b|other insurance", r):
             return NextAction.CONTACT_PATIENT_COB
-        if re.search(r"record|itemized|documentation|notes", r):
+        if re.search(r"record|medical|itemized|documentation|notes", r):
             return NextAction.SEND_RECORDS
         return NextAction.FOLLOW_UP
     if status == ClaimState.DENIED:
