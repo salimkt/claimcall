@@ -34,7 +34,7 @@ td{padding:8px;border-bottom:1px solid var(--soft);vertical-align:middle}tr:last
 .msg{max-width:78%;padding:8px 12px;border-radius:12px;font-size:12.8px}
 .msg .who{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px;opacity:.75}
 .msg .t{float:right;font-size:10.5px;opacity:.55;margin-left:10px}
-.ivr{background:var(--soft);align-self:flex-start;border:1px solid var(--line)}
+.ivr{background:var(--soft);align-self:flex-start;border:1px solid var(--line);font-size:12px;color:#334155}
 .rep{background:#eef2ff;align-self:flex-start;border:1px solid #c7d2fe}
 .agent{background:#0f766e;color:#fff;align-self:flex-end}
 .hold{align-self:center;color:var(--muted);font-style:italic;font-size:12px}
@@ -44,35 +44,43 @@ td{padding:8px;border-bottom:1px solid var(--soft);vertical-align:middle}tr:last
 .facts dt{color:var(--muted);font-size:11.5px}.facts dd{margin:0 0 9px;font-weight:600}
 .small{font-size:12px;color:var(--muted)}
 .breakdown td,.breakdown th{text-align:right}.breakdown td:first-child,.breakdown th:first-child{text-align:left}
+.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.minis div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.minis b{display:block;font-size:20px;letter-spacing:-.02em}.minis span{font-size:11.5px;color:var(--muted);line-height:1.3;display:block}
 footer{margin-top:22px;color:var(--muted);font-size:11.5px;line-height:1.6}
 audio{width:100%;margin:6px 0 10px}
 </style></head><body><div class="wrap">
 <header>
   <div class="brand"><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
   <div><h1>Eval: claim-status calls</h1><div class="sub">AI voice agent for payer claim-status calls &middot; <span class="tag">Synthetic payers &amp; patients only</span></div></div></div>
-  <div class="meta"><b>text-sim eval</b> mode &middot; NLU <b>rules</b><br>2026-11-20 22:43 &middot; 76 calls</div>
+  <div class="meta"><b>text-sim eval</b> mode &middot; NLU <b>rules</b><br>2026-12-14 21:45 &middot; 76 calls</div>
 </header>
 
 <div class="kpis">
-  <div class="kpi"><div class="l">Task success</div><div class="v">73.7%</div><div class="s">all scored fields exact</div></div>
-  <div class="kpi"><div class="l">Field accuracy</div><div class="v">93.5%</div><div class="s">macro over 9 fields</div></div>
-  <div class="kpi"><div class="l">Silent errors</div><div class="v">26.3%</div><div class="s">wrong &amp; not flagged</div></div>
+  <div class="kpi"><div class="l">Task success</div><div class="v">76.3%</div><div class="s">all scored fields exact</div></div>
+  <div class="kpi"><div class="l">Field accuracy</div><div class="v">94.4%</div><div class="s">macro over 9 fields</div></div>
+  <div class="kpi"><div class="l">Silent errors</div><div class="v">23.7%</div><div class="s">wrong &amp; not flagged</div></div>
   <div class="kpi"><div class="l">Sent to human review</div><div class="v">5.3%</div><div class="s">grounding flags 0%</div></div>
-  <div class="kpi"><div class="l">Avg handle time</div><div class="v">8:42</div><div class="s">3:04 excluding hold</div></div>
-  <div class="kpi"><div class="l">IVR nav error rate</div><div class="v">8.3%</div><div class="s">14.83 agent turns / call</div></div>
+  <div class="kpi"><div class="l">Avg handle time</div><div class="v">8:41</div><div class="s">3:04 excluding hold</div></div>
+  <div class="kpi"><div class="l">IVR nav error rate</div><div class="v">8.0%</div><div class="s">14.76 agent turns / call</div></div>
 </div>
 
 <div class="grid2">
   <div class="card"><h2>Call outcomes <span>&middot; status written back to the worklist</span></h2>
     <div class="stack"><div style="width:23.68421052631579%;background:#15803d" title="Paid 18"></div><div style="width:21.05263157894737%;background:#b91c1c" title="Denied 16"></div><div style="width:17.105263157894736%;background:#b45309" title="Pending 13"></div><div style="width:17.105263157894736%;background:#1d4ed8" title="In process 13"></div><div style="width:15.789473684210526%;background:#475569" title="Not on file 12"></div><div style="width:5.2631578947368425%;background:#9ca3af" title="Unknown 4"></div></div>
     <div class="legend"><span><i class="dot" style="background:#15803d"></i>Paid <b style="color:var(--ink)">18</b></span><span><i class="dot" style="background:#b91c1c"></i>Denied <b style="color:var(--ink)">16</b></span><span><i class="dot" style="background:#b45309"></i>Pending <b style="color:var(--ink)">13</b></span><span><i class="dot" style="background:#1d4ed8"></i>In process <b style="color:var(--ink)">13</b></span><span><i class="dot" style="background:#475569"></i>Not on file <b style="color:var(--ink)">12</b></span><span><i class="dot" style="background:#9ca3af"></i>Unknown <b style="color:var(--ink)">4</b></span></div>
+    <h2 style="margin-top:18px">Where the call time goes <span>&middot; average per call, 8:42</span></h2>
+    <div class="stack" style="height:22px"><div style="width:14.622519787269214%;background:#64748b;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center">1:16</div><div style="width:65.90405543257813%;background:#cbd5e1;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center">5:44</div><div style="width:19.47342478015265%;background:#0f766e;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center">1:41</div></div>
+    <div class="legend"><span><i class="dot" style="background:#64748b"></i>IVR navigation <b style="color:var(--ink)">1:16</b></span><span><i class="dot" style="background:#cbd5e1"></i>On hold <b style="color:var(--ink)">5:44</b></span><span><i class="dot" style="background:#0f766e"></i>Talking to the rep <b style="color:var(--ink)">1:41</b></span></div>
     <h2 style="margin-top:16px">By noise</h2>
-    <table class="breakdown"><tr><th>Noise</th><th>Calls</th><th>Success</th><th>Field acc.</th><th>Review</th><th>Silent err.</th><th>Handle</th></tr>
-    <tr><td>none</td><td>20</td><td>100%</td><td>100%</td><td>10.0%</td><td>0%</td><td>9:49</td></tr><tr><td>low</td><td>23</td><td>87.0%</td><td>96.6%</td><td>8.7%</td><td>13.0%</td><td>9:08</td></tr><tr><td>medium</td><td>18</td><td>55.6%</td><td>91.2%</td><td>0%</td><td>44.4%</td><td>8:37</td></tr><tr><td>high</td><td>15</td><td>40.0%</td><td>83.0%</td><td>0%</td><td>60.0%</td><td>6:39</td></tr></table>
+    <table class="breakdown"><tr><th>Noise</th><th>Calls</th><th>Success</th><th>Field acc.</th><th>Review</th><th>Silent err.</th><th>Nav err.</th><th>Handle</th></tr>
+    <tr><td>None</td><td>20</td><td>100%</td><td>100%</td><td>10.0%</td><td>0%</td><td>0%</td><td>9:48</td></tr><tr><td>Low</td><td>23</td><td>91.3%</td><td>97.1%</td><td>8.7%</td><td>8.7%</td><td>7.8%</td><td>9:08</td></tr><tr><td>Medium</td><td>18</td><td>61.1%</td><td>91.8%</td><td>0%</td><td>38.9%</td><td>9.1%</td><td>8:35</td></tr><tr><td>High</td><td>15</td><td>40.0%</td><td>86.7%</td><td>0%</td><td>60.0%</td><td>17.1%</td><td>6:39</td></tr></table>
   </div>
   <div class="card bars"><h2>Per-field accuracy <span>&middot; exact match vs. hidden payer record</span></h2>
-    <div class="row"><div>Claim status</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>Paid amount</div><div class="track"><div class="fill" style="width:94.44%"></div></div><div class="pct">94.4%</div></div><div class="row"><div>Check / EFT #</div><div class="track"><div class="fill" style="width:77.78%"></div></div><div class="pct">77.8%</div></div><div class="row"><div>Paid date</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>CARC codes</div><div class="track"><div class="fill" style="width:93.75%"></div></div><div class="pct">93.8%</div></div><div class="row"><div>RARC codes</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>Call reference #</div><div class="track"><div class="fill" style="width:76.39%"></div></div><div class="pct">76.4%</div></div><div class="row"><div>Rep name</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>Next action</div><div class="track"><div class="fill" style="width:98.68%"></div></div><div class="pct">98.7%</div></div>
-    <div class="small" style="margin-top:10px">A field counts when either the agent or the payer record has a value. Read-back confirmation and the grounding check run on every call.</div>
+    <div class="row"><div>Claim status</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>Paid amount</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>Check / EFT #</div><div class="track"><div class="fill" style="width:77.78%"></div></div><div class="pct">77.8%</div></div><div class="row"><div>Paid date</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>CARC codes</div><div class="track"><div class="fill" style="width:93.75%"></div></div><div class="pct">93.8%</div></div><div class="row"><div>RARC codes</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>Call reference #</div><div class="track"><div class="fill" style="width:79.17%"></div></div><div class="pct">79.2%</div></div><div class="row"><div>Rep name</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="pct">100%</div></div><div class="row"><div>Next action</div><div class="track"><div class="fill" style="width:98.68%"></div></div><div class="pct">98.7%</div></div>
+    <div class="small" style="margin-top:10px">A field counts when either the agent or the payer record has a value.</div>
+    <h2 style="margin-top:16px">Safety loop <span>&middot; before anything is written back</span></h2>
+    <div class="minis"><div><b>0</b><span>read-backs to the rep</span></div><div><b>0</b><span>mis-heard values corrected by the rep</span></div>
+    <div><b>0</b><span>values not found in the transcript</span></div><div><b>4</b><span>calls routed to a human</span></div></div>
   </div>
 </div>
 
@@ -93,16 +101,16 @@ audio{width:100%;margin:6px 0 10px}
 <td class="acc ">7/7</td></tr><tr>
 <td class="mono">S003</td><td>Acme</td><td><span class="pill" style="background:#15803d">Paid</span></td>
 <td class="mono">$1106.54</td><td class="mono">5656321223</td>
-<td class="mono"></td><td class="mono">392574182</td><td>Laura</td>
-<td>post payment</td><td class="mono">4:29</td><td class="mono">14</td>
+<td class="mono"></td><td class="mono">3925141852</td><td>Laura</td>
+<td>post payment</td><td class="mono">4:12</td><td class="mono">12</td>
+<td><span class="okb">auto</span></td>
+<td class="acc ">7/7</td></tr><tr>
+<td class="mono">S004</td><td>Acme</td><td><span class="pill" style="background:#15803d">Paid</span></td>
+<td class="mono">$422.73</td><td class="mono">1135624595</td>
+<td class="mono"></td><td class="mono">5093670318</td><td>Aisha</td>
+<td>post payment</td><td class="mono">5:03</td><td class="mono">14</td>
 <td><span class="okb">auto</span></td>
 <td class="acc bad">6/7</td></tr><tr>
-<td class="mono">S004</td><td>Acme</td><td><span class="pill" style="background:#15803d">Paid</span></td>
-<td class="mono">$4.73</td><td class="mono">1139624555</td>
-<td class="mono"></td><td class="mono">6140936703</td><td>Maria</td>
-<td>post payment</td><td class="mono">5:04</td><td class="mono">14</td>
-<td><span class="okb">auto</span></td>
-<td class="acc bad">5/7</td></tr><tr>
 <td class="mono">S005</td><td>Acme</td><td><span class="pill" style="background:#b91c1c">Denied</span></td>
 <td class="mono"></td><td class="mono"></td>
 <td class="mono">CO-27</td><td class="mono">9444282357</td><td>Luis</td>
@@ -142,7 +150,7 @@ audio{width:100%;margin:6px 0 10px}
 <td class="mono">S011</td><td>Acme</td><td><span class="pill" style="background:#b45309">Pending</span></td>
 <td class="mono"></td><td class="mono"></td>
 <td class="mono"></td><td class="mono">7080593106</td><td>Raj</td>
-<td>send records</td><td class="mono">7:38</td><td class="mono">14</td>
+<td>send records</td><td class="mono">7:35</td><td class="mono">14</td>
 <td><span class="okb">auto</span></td>
 <td class="acc ">4/4</td></tr><tr>
 <td class="mono">S012</td><td>Acme</td><td><span class="pill" style="background:#b45309">Pending</span></td>
@@ -190,7 +198,7 @@ audio{width:100%;margin:6px 0 10px}
 <td class="mono">S019</td><td>Acme</td><td><span class="pill" style="background:#475569">Not on file</span></td>
 <td class="mono"></td><td class="mono"></td>
 <td class="mono"></td><td class="mono">3537399425</td><td>Brian</td>
-<td>submit claim</td><td class="mono">8:40</td><td class="mono">19</td>
+<td>submit claim</td><td class="mono">8:37</td><td class="mono">19</td>
 <td><span class="okb">auto</span></td>
 <td class="acc bad">3/4</td></tr><tr>
 <td class="mono">S020</td><td>Acme</td><td><span class="pill" style="background:#475569">Not on file</span></td>
@@ -207,10 +215,10 @@ audio{width:100%;margin:6px 0 10px}
 <td class="acc ">7/7</td></tr><tr>
 <td class="mono">S022</td><td>Northwind</td><td><span class="pill" style="background:#15803d">Paid</span></td>
 <td class="mono">$164.25</td><td class="mono">7836450749</td>
-<td class="mono"></td><td class="mono">A683954791</td><td>Derek</td>
-<td>post payment</td><td class="mono">4:31</td><td class="mono">14</td>
+<td class="mono"></td><td class="mono">A682954791</td><td>Derek</td>
+<td>post payment</td><td class="mono">4:24</td><td class="mono">13</td>
 <td><span class="okb">auto</span></td>
-<td class="acc bad">6/7</td></tr><tr>
+<td class="acc ">7/7</td></tr><tr>
 <td class="mono">S023</td><td>Northwind</td><td><span class="pill" style="background:#15803d">Paid</span></td>
 <td class="mono">$189.87</td><td class="mono">102904248</td>
 <td class="mono"></td><td class="mono">A527523398</td><td>Laura</td>
@@ -322,101 +330,89 @@ audio{width:100%;margin:6px 0 10px}
 </table></div>
 
 <div class="split">
-<div class="card"><h2>Example call <span>&middot; S002-acme-paid-low &middot; acme &middot; 4:10</span></h2>
+<div class="card"><h2>Example call <span>&middot; S022-northwind-paid-low &middot; northwind &middot; 4:24</span></h2>
 
 <div class="chat">
-<div class="hold">dialing +1-800-555-0110 (simulated)</div>
+<div class="hold">dialing +1-888-555-0123 (simulated)</div>
 
 
-<div class="msg ivr"><div class="who">IVR<span class="t">0:03</span></div>Thank you for calling Acme Health Plan. This call may be monitored or recorded for quality purposes.</div>
+<div class="msg ivr"><div class="who">IVR<span class="t">0:03</span></div>Welcome to Northwind Mutual.</div>
 
-<div class="msg ivr"><div class="who">IVR<span class="t">0:09</span></div>If you are a member, press 1. If you are a health care provider, press 2. For pharmacy services, press 3.</div>
+<div class="msg ivr"><div class="who">IVR<span class="t">0:04</span></div>In a few words, tell me what you&#39;re calling about. You can say things like &#39;I&#39;m a member&#39;, or &#39;I&#39;m calling from a provider&#39;s office&#39;.</div>
+
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">0:14</span></div>I&#39;m calling from a provider&#39;s office</div>
+
+<div class="msg ivr"><div class="who">IVR<span class="t">0:17</span></div>Okay, provider services. What can I help you with? You can say eligibility, claims, or authorizations. Or press 1 for eligibility, 2 for claims, or 3 for authorizations.</div>
 
 <div class="dtmf">keypad <span class="key">2</span></div>
 
 
-<div class="msg ivr"><div class="who">IVR<span class="t">0:18</span></div>For eligibility and benefits, press 1. For claim status, press 2. For prior authorization, press 3. To repeat these options, press 9.</div>
+<div class="msg ivr"><div class="who">IVR<span class="t">0:29</span></div>Please say or enter your nine digit tax identification number.<span class="heard"><b>ASR heard:</b> Please say or enter your five digit tax identification number.</span></div>
 
-<div class="dtmf">keypad <span class="key">2</span></div>
-
-
-<div class="msg ivr"><div class="who">IVR<span class="t">0:27</span></div>Please enter your 10 digit National Provider Identifier, followed by the pound sign.</div>
-
-<div class="dtmf">keypad <span class="key">9</span><span class="key">3</span><span class="key">1</span><span class="key">4</span><span class="key">0</span><span class="key">2</span><span class="key">7</span><span class="key">7</span><span class="key">8</span><span class="key">6</span><span class="key">#</span></div>
+<div class="dtmf">keypad <span class="key">0</span><span class="key">0</span><span class="key">4</span><span class="key">8</span><span class="key">1</span><span class="key">7</span><span class="key">2</span><span class="key">6</span><span class="key">5</span></div>
 
 
-<div class="msg ivr"><div class="who">IVR<span class="t">0:35</span></div>You entered 9 3 1 4 0 2 7 7 8 6. If this is correct, press 1. To re-enter, press 2.</div>
+<div class="msg ivr"><div class="who">IVR<span class="t">0:35</span></div>Now enter the member ID. Enter the numbers only, skipping any letters.</div>
 
-<div class="dtmf">keypad <span class="key">1</span></div>
-
-
-<div class="msg ivr"><div class="who">IVR<span class="t">0:45</span></div>Using your keypad, enter the claim number, followed by the pound sign.</div>
-
-<div class="dtmf">keypad <span class="key">2</span><span class="key">9</span><span class="key">4</span><span class="key">8</span><span class="key">7</span><span class="key">5</span><span class="key">7</span><span class="key">4</span><span class="key">9</span><span class="key">1</span><span class="key">1</span><span class="key">8</span><span class="key">#</span></div>
+<div class="dtmf">keypad <span class="key">2</span><span class="key">3</span><span class="key">8</span><span class="key">7</span><span class="key">8</span><span class="key">3</span><span class="key">7</span><span class="key">5</span><span class="key">7</span></div>
 
 
-<div class="msg ivr"><div class="who">IVR<span class="t">0:53</span></div>Enter the patient&#39;s date of birth as an 8 digit number: two digits for the month, two for the day, and four for the year.</div>
+<div class="msg ivr"><div class="who">IVR<span class="t">0:45</span></div>Enter the member&#39;s date of birth: the four digit year, then the two digit month, then the two digit day.<span class="heard"><b>ASR heard:</b> Enter the member&#39;s date of the four digit year, then the two digit month, then the two digit day.</span></div>
 
-<div class="dtmf">keypad <span class="key">1</span><span class="key">0</span><span class="key">0</span><span class="key">7</span><span class="key">1</span><span class="key">9</span><span class="key">5</span><span class="key">5</span></div>
-
-
-<div class="msg ivr"><div class="who">IVR<span class="t">1:05</span></div>This claim was processed on October 25, 2026 and paid on October 30, 2026. The paid amount is $272.57.</div>
-
-<div class="msg ivr"><div class="who">IVR<span class="t">1:13</span></div>To speak with a claims representative, press 0. To check another claim, press 1. To end this call, press star.</div>
-
-<div class="dtmf">keypad <span class="key">0</span></div>
+<div class="dtmf">keypad <span class="key">1</span><span class="key">9</span><span class="key">7</span><span class="key">8</span><span class="key">0</span><span class="key">5</span><span class="key">1</span><span class="key">6</span></div>
 
 
-<div class="msg ivr"><div class="who">IVR<span class="t">1:21</span></div>Please hold while we transfer your call to the next available representative.<span class="heard"><b>ASR heard:</b> Please hold while we transfer your to the next available representative.</span></div>
+<div class="msg ivr"><div class="who">IVR<span class="t">0:55</span></div>Enter the first date of service, using two digits for the month, two for the day, and four for the year.<span class="heard"><b>ASR heard:</b> Enter the first date of service, using two for the month, two for the day, and four for the year.</span></div>
 
-<div class="hold">on hold &middot; &ldquo;Thank you for holding. All of our representatives are currently assisting other callers.&rdquo;</div>
+<div class="dtmf">keypad <span class="key">0</span><span class="key">9</span><span class="key">0</span><span class="key">4</span><span class="key">2</span><span class="key">0</span><span class="key">2</span><span class="key">6</span></div>
 
 
-<div class="msg rep"><div class="who">Payer rep<span class="t">2:43</span></div>Thanks for holding, this is Tom in provider services. Can I get your name, please?</div>
+<div class="msg ivr"><div class="who">IVR<span class="t">1:06</span></div>Thanks. I found that claim. Status details are available from a claims representative. Please hold while I connect you.</div>
 
-<div class="msg agent"><div class="who">Agent (Ava)<span class="t">2:49</span></div>Hi Tom, this is Ava, an automated assistant calling on behalf of the billing office at Lakeside Family Medicine.</div>
+<div class="hold">on hold &middot; &ldquo;Your call is important to us. A representative will be with you shortly.&rdquo;</div>
 
-<div class="msg rep"><div class="who">Payer rep<span class="t">2:57</span></div>Okay. Can I get the NPI, please?</div>
 
-<div class="msg agent"><div class="who">Agent (Ava)<span class="t">3:00</span></div>The NPI is 9 3 1 4 0 2 7 7 8 6.</div>
+<div class="msg rep"><div class="who">Payer rep<span class="t">2:44</span></div>Northwind Mutual, this is Derek speaking. Who am I speaking with?<span class="heard"><b>ASR heard:</b> Mutual, this is Derek speaking. Who am I speaking with?</span></div>
 
-<div class="msg rep"><div class="who">Payer rep<span class="t">3:05</span></div>Thank you. How can I help you today?<span class="heard"><b>ASR heard:</b> Thank you. How can I help you</span></div>
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">2:48</span></div>Hi Derek, this is Ava, an automated assistant calling on behalf of the billing office at Lakeside Family Medicine.</div>
 
-<div class="msg agent"><div class="who">Agent (Ava)<span class="t">3:09</span></div>I&#39;m calling to check the status of a claim. The claim number is 2 9 4 8 7 5 7 4 9 1 1 8, date of service September 22, 2026.</div>
+<div class="msg rep"><div class="who">Payer rep<span class="t">2:56</span></div>Got it. Can I have the provider&#39;s tax ID number?</div>
 
-<div class="msg rep"><div class="who">Payer rep<span class="t">3:21</span></div>Let me pull that up. One moment.</div>
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">3:00</span></div>The tax ID is 0 0 4 8 1 7 2 6 5.</div>
 
-<div class="msg rep"><div class="who">Payer rep<span class="t">3:28</span></div>It&#39;s paid.</div>
+<div class="msg rep"><div class="who">Payer rep<span class="t">3:06</span></div>Got it. Can I get the member&#39;s name?</div>
 
-<div class="msg agent"><div class="who">Agent (Ava)<span class="t">3:29</span></div>What was the paid amount?</div>
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">3:09</span></div>The patient is Reese Saunders.</div>
 
-<div class="msg rep"><div class="who">Payer rep<span class="t">3:32</span></div>The paid amount was $272.57.</div>
+<div class="msg rep"><div class="who">Payer rep<span class="t">3:11</span></div>Thank you. And the patient&#39;s date of birth?<span class="heard"><b>ASR heard:</b> Thank you. the patient&#39;s date of birth?</span></div>
 
-<div class="msg agent"><div class="who">Agent (Ava)<span class="t">3:34</span></div>Was that paid by check or EFT, and what&#39;s the check or EFT trace number?</div>
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">3:15</span></div>The date of birth is May 16, 1978.</div>
 
-<div class="msg rep"><div class="who">Payer rep<span class="t">3:40</span></div>It was paid by check, check number 28955597.</div>
+<div class="msg rep"><div class="who">Payer rep<span class="t">3:18</span></div>Got it. What&#39;s the claim number you&#39;re calling about?</div>
 
-<div class="msg agent"><div class="who">Agent (Ava)<span class="t">3:44</span></div>What date was the payment issued?</div>
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">3:22</span></div>The claim number is 7 2 8 3 3 1 2 5 8 1 5 3 5.</div>
 
-<div class="msg rep"><div class="who">Payer rep<span class="t">3:46</span></div>It was paid on October 30, 2026.</div>
+<div class="msg rep"><div class="who">Payer rep<span class="t">3:29</span></div>Thank you. How can I help you today?</div>
 
-<div class="msg agent"><div class="who">Agent (Ava)<span class="t">3:49</span></div>Can I get a reference number for this call?</div>
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">3:33</span></div>I&#39;m calling to check the status of a claim. The claim number is 7 2 8 3 3 1 2 5 8 1 5 3 5, date of service September 4, 2026.</div>
 
-<div class="msg rep"><div class="who">Payer rep<span class="t">3:53</span></div>Sure, your reference number is 2 0 4 0 5 8 9 5 6 4.</div>
+<div class="msg rep"><div class="who">Payer rep<span class="t">3:45</span></div>Let me pull that up. One moment.</div>
 
-<div class="msg agent"><div class="who">Agent (Ava)<span class="t">3:59</span></div>That&#39;s everything I needed. Thank you for your help, have a great day.</div>
+<div class="msg rep"><div class="who">Payer rep<span class="t">3:52</span></div>Okay, so that claim processed on 10/05/2026. The allowed amount was $164.25, patient responsibility is $0.00 for deductible, and we paid $164.25. That went out by EFT, trace number 7 8 3 6 4 5 0 7 4 9, issued on October 9, 2026. And your reference number for today&#39;s call is A 682954791.</div>
 
-<div class="msg rep"><div class="who">Payer rep<span class="t">4:05</span></div>You&#39;re welcome. Thank you for calling Acme Health Plan, have a great day.</div>
+<div class="msg agent"><div class="who">Agent (Ava)<span class="t">4:14</span></div>That&#39;s everything I needed. Thank you for your help, have a great day.</div>
+
+<div class="msg rep"><div class="who">Payer rep<span class="t">4:19</span></div>You&#39;re welcome. Thank you for calling Northwind Mutual, have a great day.<span class="heard"><b>ASR heard:</b> You&#39;re welcome. Thank you for calling Northwind Mutual, have a great</span></div>
 
 <div class="hold">agent hung up</div>
 
 </div></div>
 <div class="card"><h2>Written back <span>&middot; validated ClaimStatus</span></h2>
-<dl class="facts"><dt>Status</dt><dd class="">paid</dd><dt>Paid amount</dt><dd class="mono">$272.57</dd><dt>Method</dt><dd class="">check</dd><dt>Check / EFT #</dt><dd class="mono">28955597</dd><dt>Paid date</dt><dd class="mono">2026-10-30</dd><dt>Call reference</dt><dd class="mono">2040589564</dd><dt>Rep</dt><dd class="">Tom</dd><dt>Next action</dt><dd class="">post payment</dd></dl>
+<dl class="facts"><dt>Status</dt><dd class="">paid</dd><dt>Paid amount</dt><dd class="mono">$164.25</dd><dt>Method</dt><dd class="">EFT</dd><dt>Check / EFT #</dt><dd class="mono">7836450749</dd><dt>Paid date</dt><dd class="mono">2026-10-09</dd><dt>Call reference</dt><dd class="mono">A682954791</dd><dt>Rep</dt><dd class="">Derek</dd><dt>Next action</dt><dd class="">post payment</dd></dl>
 <h2 style="margin-top:14px">Grounding <span>&middot; every value traced to the transcript</span></h2>
 <div><span class="okb" style="margin:0 6px 6px 0;display:inline-block">status</span><span class="okb" style="margin:0 6px 6px 0;display:inline-block">paid_amount</span><span class="okb" style="margin:0 6px 6px 0;display:inline-block">paid_date</span><span class="okb" style="margin:0 6px 6px 0;display:inline-block">check_eft_number</span><span class="okb" style="margin:0 6px 6px 0;display:inline-block">call_reference</span><span class="okb" style="margin:0 6px 6px 0;display:inline-block">rep_name</span></div>
 <h2 style="margin-top:14px">PHI disclosed <span>&middot; only what the payer asked for</span></h2>
-<div class="small">npi, claim_number, dos</div>
+<div class="small">tin, patient_name, dob, claim_number, dos</div>
 </div></div>
 
 <footer>All payers, patients, NPIs, claim numbers and representatives are fictional. Accuracy is measured against the simulator&#39;s hidden claim record; read-back confirmation and a transcript grounding check gate every write-back.</footer>

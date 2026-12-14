@@ -23,14 +23,14 @@
       "next_action": 1
     },
     "field_accuracy_macro": 0.9938,
-    "nav_error_rate": 0.0826,
-    "avg_turns": 17.05,
-    "avg_handle_s": 543.1,
-    "avg_handle_ex_hold_s": 205.4,
+    "nav_error_rate": 0.0802,
+    "avg_turns": 17.03,
+    "avg_handle_s": 542.5,
+    "avg_handle_ex_hold_s": 204.8,
     "grounding_flag_rate": 0,
     "review_rate": 0.0789,
     "silent_error_rate": 0,
-    "avg_phi_items": 4.47
+    "avg_phi_items": 4.45
   },
   "by_noise": {
     "high": {
@@ -48,14 +48,14 @@
         "next_action": 1
       },
       "field_accuracy_macro": 0.963,
-      "nav_error_rate": 0.1863,
-      "avg_turns": 18.33,
-      "avg_handle_s": 426.7,
-      "avg_handle_ex_hold_s": 231.5,
+      "nav_error_rate": 0.1714,
+      "avg_turns": 18.2,
+      "avg_handle_s": 424.4,
+      "avg_handle_ex_hold_s": 229.3,
       "grounding_flag_rate": 0,
       "review_rate": 0.0667,
       "silent_error_rate": 0,
-      "avg_phi_items": 4.93
+      "avg_phi_items": 4.8
     },
     "low": {
       "n": 23,
@@ -98,8 +98,8 @@
       "field_accuracy_macro": 1,
       "nav_error_rate": 0.0909,
       "avg_turns": 18.56,
-      "avg_handle_s": 543.2,
-      "avg_handle_ex_hold_s": 219.9,
+      "avg_handle_s": 542.6,
+      "avg_handle_ex_hold_s": 219.3,
       "grounding_flag_rate": 0,
       "review_rate": 0.0556,
       "silent_error_rate": 0,
@@ -146,14 +146,14 @@
         "next_action": 1
       },
       "field_accuracy_macro": 1,
-      "nav_error_rate": 0.1173,
-      "avg_turns": 16.04,
-      "avg_handle_s": 562.1,
-      "avg_handle_ex_hold_s": 204.3,
+      "nav_error_rate": 0.1106,
+      "avg_turns": 15.96,
+      "avg_handle_s": 560.7,
+      "avg_handle_ex_hold_s": 202.9,
       "grounding_flag_rate": 0,
       "review_rate": 0.1154,
       "silent_error_rate": 0,
-      "avg_phi_items": 3.46
+      "avg_phi_items": 3.38
     },
     "northwind": {
       "n": 25,
@@ -196,8 +196,8 @@
       "field_accuracy_macro": 1,
       "nav_error_rate": 0.0824,
       "avg_turns": 17.28,
-      "avg_handle_s": 497.6,
-      "avg_handle_ex_hold_s": 201.5,
+      "avg_handle_s": 497.3,
+      "avg_handle_ex_hold_s": 201.1,
       "grounding_flag_rate": 0,
       "review_rate": 0.04,
       "silent_error_rate": 0,
@@ -268,14 +268,14 @@
         "next_action": 1
       },
       "field_accuracy_macro": 1,
-      "nav_error_rate": 0.0825,
-      "avg_turns": 18.29,
-      "avg_handle_s": 413.0,
-      "avg_handle_ex_hold_s": 221.5,
+      "nav_error_rate": 0.07,
+      "avg_turns": 18.14,
+      "avg_handle_s": 410.6,
+      "avg_handle_ex_hold_s": 219.1,
       "grounding_flag_rate": 0,
       "review_rate": 0,
       "silent_error_rate": 0,
-      "avg_phi_items": 4.71
+      "avg_phi_items": 4.57
     },
     "standard": {
       "n": 16,
@@ -294,8 +294,8 @@
       "field_accuracy_macro": 1,
       "nav_error_rate": 0.084,
       "avg_turns": 17.62,
-      "avg_handle_s": 675.6,
-      "avg_handle_ex_hold_s": 210.8,
+      "avg_handle_s": 675.1,
+      "avg_handle_ex_hold_s": 210.3,
       "grounding_flag_rate": 0,
       "review_rate": 0.0625,
       "silent_error_rate": 0,
@@ -318,8 +318,8 @@
       "field_accuracy_macro": 1,
       "nav_error_rate": 0.0808,
       "avg_turns": 17.21,
-      "avg_handle_s": 525.4,
-      "avg_handle_ex_hold_s": 196.5,
+      "avg_handle_s": 525.2,
+      "avg_handle_ex_hold_s": 196.3,
       "grounding_flag_rate": 0,
       "review_rate": 0.0714,
       "silent_error_rate": 0,
@@ -440,8 +440,8 @@
       "field_accuracy_macro": 1,
       "nav_error_rate": 0.0909,
       "avg_turns": 17.67,
-      "avg_handle_s": 412.1,
-      "avg_handle_ex_hold_s": 225.4,
+      "avg_handle_s": 411.2,
+      "avg_handle_ex_hold_s": 224.5,
       "grounding_flag_rate": 0,
       "review_rate": 0,
       "silent_error_rate": 0,
@@ -462,14 +462,14 @@
         "next_action": 1
       },
       "field_accuracy_macro": 0.9907,
-      "nav_error_rate": 0.0817,
-      "avg_turns": 17.25,
-      "avg_handle_s": 392.9,
-      "avg_handle_ex_hold_s": 207.4,
+      "nav_error_rate": 0.0788,
+      "avg_turns": 17.22,
+      "avg_handle_s": 392.2,
+      "avg_handle_ex_hold_s": 206.7,
       "grounding_flag_rate": 0,
       "review_rate": 0.0333,
       "silent_error_rate": 0,
-      "avg_phi_items": 4.73
+      "avg_phi_items": 4.7
     },
     "transfer": {
       "n": 3,

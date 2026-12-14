@@ -1,0 +1,242 @@
+[00:00.00]     --: dialing +1-888-555-0123 (simulated)
+[00:02.00]    IVR: Welcome to Northwind Mutual.
+[00:04.21]    IVR: In a few words, tell me what you're calling about. You can say things like 'I'm a member', or 'I'm calling from a provider's office'.
+                  (agent heard: In a few words, tell me what you're calling about. You can say things like, I'm a member, or I'm calling from a provider's office.)
+[00:11.84]  AGENT: I'm calling from a provider's office
+[00:14.47]    IVR: Okay, provider services. What can I help you with? You can say eligibility, claims, or authorizations. Or press 1 for eligibility, 2 for claims, or 3 for authorizations.
+                  (agent heard: Okay, provider services, what can I help you with? You can say eligibility, claims, or authorizations, or press 1 for eligibility, 2 for claims, or 3 for authorizations.)
+[00:27.52]   DTMF: 2
+[00:27.92]    IVR: Please say or enter your nine digit tax identification number.
+                  (agent heard: Please say or enter your 9-digit tax identification number.)
+[00:31.89]   DTMF: 004817265
+[00:33.89]    IVR: Now enter the member ID. Enter the numbers only, skipping any letters.
+                  (agent heard: Now enter the member ID, enter the numbers only, skipping any letters.)
+[00:38.79]   DTMF: 814521178
+[00:43.79]    IVR: Enter the member's date of birth: the four digit year, then the two digit month, then the two digit day.
+                  (agent heard: to the members date of birth, the four digit year, then the two digit month, then the two digit day.)
+[00:50.05]   DTMF: 19931210
+[00:51.85]    IVR: Enter the first date of service, using two digits for the month, two for the day, and four for the year.
+                  (agent heard: first date of service using two digits for the month, two for the day, and four for the year.)
+[00:58.08]   DTMF: 06012026
+[00:59.88]    IVR: Thanks. I found that claim. Status details are available from a claims representative. Please hold while I connect you.
+                  (agent heard: I found that claims. Status details are available from the claims representative. Please hold while I connect you.)
+[01:27.88]    REP: Thank you for calling Northwind Mutual provider claims, my name is Maria. May I have your first name?
+                  (agent heard: The second are calling not-wing mutual provider claims. My name is Maria. May I have your first name?)
+[01:33.54]  AGENT: Hi Maria, this is Ava, an automated assistant calling on behalf of the billing office at Lakeside Family Medicine.
+[01:40.72]    REP: Thank you. Before we go further, can I get a good callback number in case we get disconnected?
+[01:45.98]  AGENT: The callback number is 3 1 2, 5 5 5, 0 1 4 2.
+[01:51.38]    REP: Thank you. Can I have the provider's tax ID number?
+                  (agent heard: Can I have the provider's tax I?)
+[01:53.72]  AGENT: I'm calling to check the status of a claim. The claim number is 6 0 2 5 5 1 7 1 6 0 7 9 0, date of service June 1, 2026.
+[02:05.24]    REP: Got it. Can I have the provider's tax ID number?
+                  (agent heard: Got it. Can I have the provider's tax?)
+[02:07.93]  AGENT: What's the current status of the claim?
+[02:10.48]    REP: Sorry, I'll need the tax ID first. Can I have the provider's tax ID number?
+                  (agent heard: Sorry, I'll need the tax ID first. The second dukic?)
+[02:13.83]  AGENT: The tax ID is 0 0 4 8 1 7 2 6 5.
+[02:18.18]    REP: Got it. Can I get the member's name?
+[02:20.66]  AGENT: The patient is Jordan Yamada.
+[02:22.88]    REP: Got it. And the patient's date of birth?
+[02:25.38]  AGENT: The date of birth is December 10, 1993.
+[02:29.38]    REP: Let me pull that up. One moment.
+                  (agent heard: Let me pull that up. One second.)
+[02:35.79]    REP: That claim was denied on July 6, 2026. The denial reason is that this care may be covered by another payer per coordination of benefits.
+                  (agent heard: That claim was denied on the 6th of July, 2026. The denial reason is that this care may be covered by another pay per coordination of benefits.)
+[02:44.43]  AGENT: And to confirm, the payment was issued on July 6, 2026, is that correct?
+[02:50.99]    REP: Sorry, which number was that?
+[02:53.00]  AGENT: Sorry, I didn't catch that. And to confirm, the payment was issued on July 6, 2026, is that correct?
+[03:01.61]    REP: Sorry, which number was that?
+[03:03.62]  AGENT: What are the denial reason code and remark code?
+[03:06.68]    REP: The reason code is CO-22 and the remark code is MA04. It denied because this care may be covered by another payer per coordination of benefits.
+                  (agent heard: The reason code is CO22 and the remark code is ME04. It denied because the scare may be covered by another pair per coordination of benefits.)
+[03:15.43]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[03:21.26]    REP: No, it's reason code CO 22 and remark code MA04.
+                  (agent heard: No, it's reason code few22 in remark code MA04.)
+[03:25.44]  AGENT: Sorry, could you repeat the reason codes?
+[03:28.49]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[03:32.48]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[03:38.31]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[03:42.57]  AGENT: Sorry, could you repeat the reason codes?
+[03:45.61]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[03:49.60]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[03:55.43]    REP: No, it's reason code CO 22 and remark code MA04.
+                  (agent heard: No, it's reason code few22 in remark code MA04.)
+[03:59.61]  AGENT: Sorry, could you repeat the reason codes?
+[04:02.65]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[04:06.64]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[04:12.47]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[04:16.73]  AGENT: Sorry, could you repeat the reason codes?
+[04:19.77]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[04:23.76]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[04:29.60]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[04:33.85]  AGENT: Sorry, could you repeat the reason codes?
+[04:36.90]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[04:40.89]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[04:46.72]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[04:50.97]  AGENT: Sorry, could you repeat the reason codes?
+[04:54.02]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[04:58.01]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[05:03.84]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[05:08.10]  AGENT: Sorry, could you repeat the reason codes?
+[05:11.14]    REP: The reason code is CO-22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[05:15.22]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[05:21.05]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[05:25.31]  AGENT: Sorry, could you repeat the reason codes?
+[05:28.36]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[05:32.35]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[05:38.18]    REP: No, it's reason code CO 22 and remark code MA04.
+                  (agent heard: No, it's reason codes feel 22 in remark code MA04.)
+[05:42.36]  AGENT: Sorry, could you repeat the reason codes?
+[05:45.40]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[05:49.39]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[05:55.22]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[05:59.48]  AGENT: Sorry, could you repeat the reason codes?
+[06:02.52]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[06:06.51]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[06:12.34]    REP: No, it's reason code CO 22 and remark code MA04.
+                  (agent heard: No, it's reason code SU22 in remark code ME04.)
+[06:16.53]  AGENT: Sorry, could you repeat the reason codes?
+[06:19.57]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[06:23.56]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[06:29.39]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[06:33.65]  AGENT: Sorry, could you repeat the reason codes?
+[06:36.69]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[06:40.68]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[06:46.51]    REP: No, it's reason code CO 22 and remark code MA04.
+                  (agent heard: No, it's reason code few22 in remark code MA04.)
+[06:50.69]  AGENT: Sorry, could you repeat the reason codes?
+[06:53.74]    REP: The reason code is CO-22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[06:57.82]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[07:03.65]    REP: No, it's reason code CO 22 and remark code MA04.
+                  (agent heard: No, it's reason code Su22 in remark code MA04.)
+[07:07.83]  AGENT: Sorry, could you repeat the reason codes?
+[07:10.88]    REP: The reason code is CO-22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[07:14.96]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[07:20.79]    REP: No, it's reason code CO 22 and remark code MA04.
+                  (agent heard: No, it's reason code few22 in remark code MA04.)
+[07:24.98]  AGENT: Sorry, could you repeat the reason codes?
+[07:28.02]    REP: The reason code is CO-22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[07:32.10]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[07:37.94]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[07:42.19]  AGENT: Sorry, could you repeat the reason codes?
+[07:45.24]    REP: The reason code is CO-22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[07:49.32]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[07:55.15]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[07:59.41]  AGENT: Sorry, could you repeat the reason codes?
+[08:02.45]    REP: The reason code is CO-22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[08:06.54]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[08:12.37]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[08:16.63]  AGENT: Sorry, could you repeat the reason codes?
+[08:19.67]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[08:23.66]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[08:29.49]    REP: No, it's reason code CO 22 and remark code MA04.
+                  (agent heard: No, its reason codes feel 22 in remark code MA04.)
+[08:33.67]  AGENT: Sorry, could you repeat the reason codes?
+[08:36.72]    REP: The reason code is CO-22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[08:40.80]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[08:46.63]    REP: No, it's reason code CO 22 and remark code MA04.
+                  (agent heard: No, it's reason code 022 in remark code MA04.)
+[08:50.82]  AGENT: Sorry, could you repeat the reason codes?
+[08:53.86]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[08:57.85]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[09:03.68]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[09:07.94]  AGENT: Sorry, could you repeat the reason codes?
+[09:10.98]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[09:14.97]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[09:20.80]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[09:25.06]  AGENT: Sorry, could you repeat the reason codes?
+[09:28.10]    REP: The reason code is CO-22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[09:32.19]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[09:38.02]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[09:42.28]  AGENT: Sorry, could you repeat the reason codes?
+[09:45.32]    REP: The reason code is CO-22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[09:49.40]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[09:55.23]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[09:59.49]  AGENT: Sorry, could you repeat the reason codes?
+[10:02.53]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[10:06.52]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[10:12.36]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[10:16.61]  AGENT: Sorry, could you repeat the reason codes?
+[10:19.66]    REP: The reason code is CO-22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[10:23.74]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[10:29.57]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[10:33.83]  AGENT: Sorry, could you repeat the reason codes?
+[10:36.87]    REP: The reason code is CO-22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[10:40.96]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[10:46.79]    REP: No, it's reason code CO 22 and remark code MA04.
+                  (agent heard: No, it's reason code few22 in remark code ME04.)
+[10:50.97]  AGENT: Sorry, could you repeat the reason codes?
+[10:54.01]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[10:58.00]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[11:03.84]    REP: No, it's reason code CO 22 and remark code MA04.
+                  (agent heard: No, it's reason code few22 in remark code MA04.)
+[11:08.02]  AGENT: Sorry, could you repeat the reason codes?
+[11:11.06]    REP: The reason code is CO-22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[11:15.15]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[11:20.98]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[11:25.24]  AGENT: Sorry, could you repeat the reason codes?
+[11:28.28]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[11:32.27]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[11:38.10]    REP: No, it's reason code CO 22 and remark code MA04.
+                  (agent heard: No, it's reason code few22 in remark code MA04.)
+[11:42.28]  AGENT: Sorry, could you repeat the reason codes?
+[11:45.32]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[11:49.31]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[11:55.14]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[11:59.40]  AGENT: Sorry, could you repeat the reason codes?
+[12:02.45]    REP: The reason code is CO 22 and the remark code is MA04.
+                  (agent heard: The reason code is CO22 and the remark code is ME04.)
+[12:06.43]  AGENT: Just to confirm, the reason code is CO-22 with no remark code, is that correct?
+[12:12.27]    REP: No, it's reason code CO-22 and remark code MA04.
+                  (agent heard: No, it's reason code CO22 in remark code MA04.)
+[12:16.52]  AGENT: Sorry, could you repeat the reason codes?
+[12:19.57]     --: agent hung up

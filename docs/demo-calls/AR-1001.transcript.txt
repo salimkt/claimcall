@@ -1,0 +1,51 @@
+[00:00.00]     --: dialing +1-800-555-0110 (simulated)
+[00:02.00]    IVR: Thank you for calling Acme Health Plan. This call may be monitored or recorded for quality purposes.
+[00:09.48]    IVR: If you are a member, press 1. If you are a health care provider, press 2. For pharmacy services, press 3.
+[00:19.01]   DTMF: 2
+[00:19.41]    IVR: For eligibility and benefits, press 1. For claim status, press 2. For prior authorization, press 3. To repeat these options, press 9.
+[00:32.92]   DTMF: 2
+[00:33.32]    IVR: Please enter your 10 digit National Provider Identifier, followed by the pound sign.
+                  (agent heard: Please enter your 10-digit national provider identifier, followed by the power sign.)
+[00:39.58]   DTMF: 9314027786#
+[00:41.98]    IVR: You entered 9 3 1 4 0 2 7 7 8 6. If this is correct, press 1. To re-enter, press 2.
+                  (agent heard: Enter 9314027786. If this is correct, press 1. Re-enter S2.)
+[00:51.85]   DTMF: 1
+[00:52.25]    IVR: Using your keypad, enter the claim number, followed by the pound sign.
+                  (agent heard: or keypad, enter the claim number followed by the pound sign.)
+[00:57.68]   DTMF: 779290810033#
+[01:00.48]    IVR: Enter the patient's date of birth as an 8 digit number: two digits for the month, two for the day, and four for the year.
+                  (agent heard: Enter the patient's date of birth as an eight-digit number, two digits for the month, two for the day, and four for the year.)
+[01:09.02]   DTMF: 08172007
+[01:10.82]    IVR: This claim was processed on August 4, 2026 and paid on August 8, 2026. The paid amount is $228.35.
+                  (agent heard: This claim was processed on August 4, 2026 in Pate on August 8, 2026. The Pate amount is $228.35.)
+[01:24.86]    IVR: To speak with a claims representative, press 0. To check another claim, press 1. To end this call, press star.
+                  (agent heard: To speak with the claims representative, press zero. To check another claim, press one. To endless call, press star.)
+[01:35.06]   DTMF: 0
+[01:35.46]    IVR: Please hold while we transfer your call to the next available representative.
+[02:00.59]    REP: Thanks for holding, this is Andre in provider services. Who am I speaking with?
+                  (agent heard: Thanks for holding. This is Andre in provider services. Who am I speaking with?)
+[02:06.52]  AGENT: Hi Andre, this is Ava, an automated assistant calling on behalf of the billing office at Lakeside Family Medicine.
+[02:13.78]    REP: Thank you. Can I get the NPI, please?
+                  (agent heard: Thank you. Good night, get to the NPI, please.)
+[02:17.56]  AGENT: The NPI is 9 3 1 4 0 2 7 7 8 6.
+[02:22.06]    REP: Thank you. How can I help you today?
+[02:25.30]  AGENT: I'm calling to check the status of a claim. The claim number is 7 7 9 2 9 0 8 1 0 0 3 3, date of service July 6, 2026.
+[02:36.65]    REP: Let me pull that up. One moment.
+                  (agent heard: Let me pull that up one moment.)
+[02:43.73]    REP: Okay, so that claim processed on August 4, 2026. The allowed amount was $294.74, patient responsibility is $66.39 for deductible, and we paid $228.35. That went out by EFT, trace number 447 017 468 1, issued on August 8, 2026. And your reference number for today's call is 6255770570.
+                  (agent heard: Okay, so that claim processed on August 4th, 2026. The allowed amount was $294.74. Patient responsibility is $66.39 for deductible, and we paid $228.35. That went out by trace number 447-017-468-1, issued on August 8th, 2026. and the reference number for the date, call it 625-577-0570.)
+[03:20.85]  AGENT: Let me read that back. The EFT trace number is 4 4 7 0 1 7 4 6 8 1. Is that correct?
+[03:28.51]    REP: That's correct.
+[03:30.07]  AGENT: Just to confirm, the paid amount is $228.35, is that right?
+[03:36.42]    REP: Correct.
+                  (agent heard: )
+[03:37.66]  AGENT: Sorry, I didn't catch that. Just to confirm, the paid amount is $228.35, is that right?
+[03:46.10]    REP: Correct.
+[03:47.34]  AGENT: And to confirm, the payment was issued on August 8, 2026, is that correct?
+[03:53.73]    REP: That's correct.
+[03:55.29]  AGENT: Let me read back the reference number: 6 2 5 5 7 7 0 5 7 0. Is that correct?
+[04:02.57]    REP: That's correct.
+[04:04.13]  AGENT: That's everything I needed. Thank you for your help, have a great day.
+[04:08.53]    REP: You're welcome. Thank you for calling Acme Health Plan, have a great day.
+                  (agent heard: Thank you for calling Acme Health Plan. Have a great day.)
+[04:13.90]     --: agent hung up
