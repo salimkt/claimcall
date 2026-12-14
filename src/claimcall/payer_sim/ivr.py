@@ -227,8 +227,8 @@ class IVR:
 
     def _maybe_complete(self, n: Node, force: bool) -> list[Out]:
         buf = self.buffer
-        if n.terminator and n.terminator in buf:
-            buf = buf.split(n.terminator)[0]
+        if "#" in buf:  # pound ends keypad entry on every collect node, as on most real IVRs
+            buf = buf.split("#")[0]
         elif n.terminator and not force:
             return []
         elif not force:

@@ -180,6 +180,19 @@ class RepDialog:
     def on_rep(self, text: str) -> Reply:
         self.rep_utts.append(text)
         self.silences = 0
+        if not text.strip():
+            # the rep spoke but ASR produced nothing (often a one-word "Correct."): ask, don't guess
+            if self.closing_sent:
+                return Reply(hangup=True)
+            self.clarify += 1
+            if self.awaiting and self.clarify <= 2:
+                say = "Sorry, I didn't catch that. " + self.readback_text(self.awaiting)
+            else:
+                say = "Sorry, I didn't catch that. Could you repeat that?"
+            self.log.append(TurnLog(text, {"facts": {}, "requests": [], "confirm": None, "waiting": False,
+                                           "transfer": False}, say, "empty-asr"))
+            self.last_agent = say
+            return Reply(say=say)
         ctx = NLUContext(last_agent=self.last_agent, expecting=self.expecting, awaiting_readback=self.awaiting)
         res = self.nlu.parse(text, ctx)
         reply = self._decide(res)

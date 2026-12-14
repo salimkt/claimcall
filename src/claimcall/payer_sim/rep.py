@@ -41,7 +41,7 @@ CARC_TEXT = {
 FEMALE = ["Dana", "Priya", "Keisha", "Maria", "Jennifer", "Aisha", "Laura", "Grace", "Nicole", "Tanya"]
 MALE = ["Marcus", "Luis", "Kevin", "Raj", "Tom", "Andre", "Brian", "Victor", "Sam", "Derek"]
 FEMALE_VOICES = ["Moira", "Tara", "Karen", "Kathy"]
-MALE_VOICES = ["Daniel", "Rishi", "Aman"]
+MALE_VOICES = ["Daniel", "Rishi", "Reed (English (US))"]  # "Aman" renders English as gibberish
 
 REQUEST_TEXT = {
     "caller_name": ["Who am I speaking with?", "Can I get your name, please?", "May I have your first name?"],
@@ -134,12 +134,15 @@ class Rep:
         self.turns_heard = 0
         self.transfer_now = False
         self.done = False
+        self.last_said = ""
         log.reps.append(self.name)
         log.references.append(self.ref)
 
     # ---- helpers --------------------------------------------------------------------------
     def out(self, *sentences: str) -> list[Out]:
         text = " ".join(s for s in sentences if s)
+        if text:
+            self.last_said = text
         return [Out("say", text, "rep", self.voice)] if text else []
 
     def pick(self, options: list[str]) -> str:
@@ -351,6 +354,8 @@ class Rep:
                 ans.extend(self.status_statement())
         if ans:
             return self.out(*ans)
+        if re.search(r"repeat that|say that again|didn't catch that|come again", low) and self.last_said:
+            return self.out(self.last_said)
         if re.search(r"that's (all|everything)|thank you|thanks|goodbye|have a (good|great|nice) day", low):
             self.done = True
             self.log.ended_by = "rep_goodbye"

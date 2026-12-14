@@ -16,7 +16,7 @@ import re
 import time
 from typing import Protocol
 
-from .nlu import REQUEST_PATTERNS, WAIT_RE, NLUContext, NLUResult, RulesNLU
+from .nlu import NO_RE, REQUEST_PATTERNS, WAIT_RE, YES_RE, NLUContext, NLUResult, RulesNLU
 
 EXTRA_EVIDENCE = {"purpose": r"|help|calling about|calling for|reason for", "caller_name": r"|\bname\b",
                   "dob": r"|birth", "claim_number": r"|claim"}
@@ -184,6 +184,8 @@ class LLMNLU:
         rules = self.fallback.parse(text, ctx)
         if conf is True and rules.confirm is False:
             conf = False  # conservative: never confirm a read-back the rep may have rejected
+        if conf is not None and not (YES_RE.search(text) or NO_RE.search(text) or facts):
+            conf = rules.confirm  # no lexical evidence of a yes/no: don't trust the model's verdict
         if self.hybrid:
             if conf is None:
                 conf = rules.confirm

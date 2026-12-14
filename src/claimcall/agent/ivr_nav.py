@@ -119,16 +119,26 @@ def detect_collect(text: str) -> dict | None:
                     year_first = bool(yr) and (not others or min(yr) < min(others))
                     fmt = "YYYYMMDD" if year_first else "MMDDYYYY"
             return {"field": field, "fmt": fmt,
-                    "terminator": "#" if re.search(r"pound|hash", low) else "",
+                    # "followed by the pound sign" is often heard as "...the power sign": key on "followed by"
+                    "terminator": "#" if re.search(r"pound|hash|followed by", low) else "",
                     "digits_only": bool(re.search(r"numbers only|skipping any letters|numeric", low))}
     return None
 
 
 def detect_confirm(text: str) -> str | None:
+    """'You entered 9 3 1 4 ... If this is correct, press 1' -> the digits read back.
+
+    Phone ASR often drops or mangles "You" ("Enter 9314...", "Reenter 9314..."), so any
+    entered/enter/heard followed by a digit run, in a prompt that asks for confirmation, counts.
+    """
     low = _norm(text)
-    m = re.search(r"(?:you entered|i heard)\s+([0-9\s,\-]+)", low, re.I)
-    if m and re.search(r"correct|re-enter|reenter", low, re.I):
-        return re.sub(r"\D", "", m.group(1))
+    if not re.search(r"correct|re-?enter", low, re.I):
+        return None
+    m = re.search(r"(?:entered|enter|heard)\s+([0-9][0-9\s,\-]*)", low, re.I)
+    if m:
+        digits = re.sub(r"\D", "", m.group(1))
+        if len(digits) >= 4:
+            return digits
     return None
 
 
